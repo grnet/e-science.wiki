@@ -8,3 +8,6 @@ Welcome to the e-science wiki!
 ### Kamaki
 1. [Synnefo](https://www.synnefo.org/docs/synnefo/latest/index.html)
 2. [Kamaki](https://www.synnefo.org/docs/kamaki/latest/index.html)
+
+### Hadoop
+1. [Install on debian](http://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-multi-node-cluster/)
