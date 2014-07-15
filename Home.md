@@ -1,6 +1,10 @@
 Welcome to the e-science wiki!
 
-## Some useful links
-### Τravis how-to: 
+## Useful links
+### Τravis CI how-to: 
 1. [Getting Started](http://docs.travis-ci.com/user/getting-started)
 2. [Travis for Python](http://docs.travis-ci.com/user/languages/python/)
+
+### Kamaki
+1. [Synnefo](https://www.synnefo.org/docs/synnefo/latest/index.html)
+2. [Kamaki](https://www.synnefo.org/docs/kamaki/latest/index.html)
