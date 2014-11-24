@@ -14,4 +14,4 @@ Welcome to the e-science wiki!
 
 ### Git / Github
 1. Syncing a fork
-a. Resolve conflicts
+2. Resolve conflicts
