@@ -11,3 +11,7 @@ Welcome to the e-science wiki!
 
 ### Hadoop
 1. [M.Noll's guide on ubuntu/debian installation](http://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-multi-node-cluster/)
+
+### Git / Github
+1. Syncing a fork
+a. Resolve conflicts
