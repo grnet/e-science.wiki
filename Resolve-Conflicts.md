@@ -5,6 +5,7 @@ Instead we can use either of these recipes:
 1. Upstream file is the 'good' one.
 
 `$ git checkout --theirs <file>`
+
 `$ git add <file>`
 
 2. origin file is the 'good' one.
