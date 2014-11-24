@@ -14,4 +14,4 @@ Welcome to the e-science wiki!
 
 ### Git / Github
 1. [Syncing a fork](https://help.github.com/articles/syncing-a-fork/)
-2. Resolve conflicts
+2. [Resolve conflicts](https://github.com/grnet/e-science/wiki/Resolve-Conflicts)
