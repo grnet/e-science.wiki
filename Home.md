@@ -15,3 +15,26 @@ Welcome to the e-science wiki!
 ### Git / Github
 1. [Syncing a fork](https://help.github.com/articles/syncing-a-fork/)
 2. [Resolve conflicts](https://github.com/grnet/e-science/wiki/Resolve-Conflicts)
+
+### "Golden" Image
+1. Download golden image
+2. 
+Installations:
+sudo pip install djangorestframework
+sudo pip install markdown
+sudo pip install django-filter
+sudo pip install rest_framework_ember
+sudo pip install djorm-pgarray
+
+For PostgreSQL:
+$ su - root
+Password: ***
+root@debian:~# su - postgres
+postgres@debian:~$ psql
+postgres=# CREATE DATABASE escience WITH OWNER=developer;
+CREATE DATABASE
+postgres@debian:~$ exit
+root@debian:~# exit
+
+python manage.py migrate
+python manage.py runserver
