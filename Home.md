@@ -14,7 +14,8 @@ Welcome to the e-science wiki!
 
 ### Git / Github
 1. [Syncing a fork](https://help.github.com/articles/syncing-a-fork/)
-2. [Resolve conflicts](https://github.com/grnet/e-science/wiki/Resolve-Conflicts)
+2. [Merging from another fork](https://github.com/grnet/e-science/wiki/Merge-Parallel-Fork)
+3. [Resolve conflicts](https://github.com/grnet/e-science/wiki/Resolve-Conflicts)
 
 ### "Golden" Image
 http://agile.escience.grnet.gr:8080/browse/ES-128?focusedCommentId=10590&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10590
