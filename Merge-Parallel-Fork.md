@@ -7,4 +7,4 @@
 1. ```git remote add <friendlyname> <git url>``` (eg. ```git remote add ioannisstenos https://github.com/ioannisstenos/e-science.git```)
 2. ```git fetch <friendlyname>```
 3. ```git merge <friendlyname>/branch``` (eg. ```git merge ioannisstenos/develop```)
-4. ```git push`` if needed to update your origin.
+4. ```git push``` if needed to update your origin.
