@@ -1,7 +1,10 @@
-### Tidy up your fork
+### Prepare your branch
 1. ```git commit -m'commit message'``` any working directory changes or ```git stash``` if you intend to apply them after the merge. (this is necessary if you don't want to lose working directory changes in step 2)
 2. ```git checkout <branchname>``` (eg. ```git checkout develop```) for the branch you intend to merge into.
 3. ```git status``` to check everything is ok.
 
-### Add a friendly name remote to the fork you intend to pull from
+### Add a friendly name remote to the branch you intend to pull from
 1. ```git remote add <friendlyname> <git url>``` (eg. ```git remote add ioannisstenos https://github.com/ioannisstenos/e-science.git```)
+2. ```git fetch <friendlyname>```
+3. ```git merge <friendlyname>/branch (eg. ```git merge ioannisstenos/develop```)
+4. ```git push`` if needed to update your origin.
