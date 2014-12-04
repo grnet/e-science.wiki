@@ -6,5 +6,5 @@
 ### Add a friendly name remote to the branch you intend to pull from
 1. ```git remote add <friendlyname> <git url>``` (eg. ```git remote add ioannisstenos https://github.com/ioannisstenos/e-science.git```)
 2. ```git fetch <friendlyname>```
-3. ```git merge <friendlyname>/branch (eg. ```git merge ioannisstenos/develop```)
+3. ```git merge <friendlyname>/branch``` (eg. ```git merge ioannisstenos/develop```)
 4. ```git push`` if needed to update your origin.
