@@ -26,5 +26,5 @@ http://agile.escience.grnet.gr:8080/browse/ES-128?focusedCommentId=10590&page=co
 ### Django Rest Framework
 [Django Rest Framework Docs](http://tomchristie.github.io/rest-framework-2-docs/), stick to 2.4.3
 
-### Grunt taks runner (+ uglify/minify task)
+### Grunt task runner (+ uglify/minify task)
 http://agile.escience.grnet.gr:8080/browse/ES-188?focusedCommentId=10685&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10685
