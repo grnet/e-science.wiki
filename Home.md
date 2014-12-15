@@ -23,8 +23,9 @@ http://agile.escience.grnet.gr:8080/browse/ES-128?focusedCommentId=10590&page=co
 ### Ansible
 [Ansible Docs](http://docs.ansible.com/), stick to 1.7.2
 
-### Django Rest Framework
+### Django
 [Django Rest Framework Docs](http://tomchristie.github.io/rest-framework-2-docs/), stick to 2.4.3
+[Django database - postgres recreate](https://github.com/grnet/e-science/wiki/recreate-postgres)
 
 ### Grunt task runner (+ uglify/minify task)
 http://agile.escience.grnet.gr:8080/browse/ES-188?focusedCommentId=10685&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10685
