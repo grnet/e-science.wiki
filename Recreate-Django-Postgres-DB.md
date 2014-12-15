@@ -2,11 +2,11 @@
 
 ```sudo -su postgres psql```
 
-```DROP DATABASE escience```
+```DROP DATABASE escience;```
 
-```CREATE DATABASE escience WITH OWNER=developer```
+```CREATE DATABASE escience WITH OWNER=developer;```
 
-{\q}
+    \q
 
 ```python manage.py createsuperuser```
 
