@@ -16,3 +16,5 @@
 4. ```git config --global merge.tool meld```
 5. ```git config --global mergetool.prompt false```
 6. ```git config --global mergetool.keepBackup false```
+
+git difftool | git mergetool
