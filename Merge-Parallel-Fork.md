@@ -8,3 +8,11 @@
 2. ```git fetch <friendlyname>```
 3. ```git merge <friendlyname>/branch``` (eg. ```git merge ioannisstenos/develop```)
 4. ```git push``` if needed to update your origin.
+
+### Using a visual diff / merge tool to resolve conflicts
+1. ```sudo apt-get install meld```
+2. ```git config --global diff.tool meld```
+3. ```git config --global difftool.prompt false```
+4. ```git config --global merge.tool meld```
+5. ```git config --global mergetool.prompt false```
+6. ```git config --global mergetool.keepBackup false```
