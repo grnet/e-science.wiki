@@ -6,7 +6,7 @@
 
 ```CREATE DATABASE escience WITH OWNER=developer```
 
-```\q```
+{{\q}}
 
 ```python manage.py createsuperuser```
 
