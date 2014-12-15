@@ -9,5 +9,6 @@
     \q
 
 ```python manage.py createsuperuser```
+
 ENTER without entries for name / email to use defaults.
 
