@@ -1,10 +1,10 @@
 ### Dropping and re-creating the django backend database.
 
-{code}sudo -su postgres psql{code}
+{code:bash}sudo -su postgres psql{code}
 
-{code}DROP DATABASE escience
+{code:bash}DROP DATABASE escience
 CREATE DATABASE escience WITH OWNER=developer
 \q{code}
 
-{code}python manage.py createsuperuser{code}
+{code:bash}python manage.py createsuperuser{code}
 
