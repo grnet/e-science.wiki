@@ -25,7 +25,7 @@ http://agile.escience.grnet.gr:8080/browse/ES-128?focusedCommentId=10590&page=co
 
 ### Django
 1. [Django Rest Framework Docs](http://tomchristie.github.io/rest-framework-2-docs/), stick to 2.4.3
-2. [Django database - postgres recreate](https://github.com/grnet/e-science/wiki/Recreate-Django-Postgres-DB)
+2. [Django Postgres database](https://github.com/grnet/e-science/wiki/Django-Postgres-DB)
 
 ### Grunt task runner (+ uglify/minify task)
 http://agile.escience.grnet.gr:8080/browse/ES-188?focusedCommentId=10685&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10685
