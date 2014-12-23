@@ -8,6 +8,7 @@ Welcome to the e-science wiki!
 ### Kamaki
 1. [Synnefo](https://www.synnefo.org/docs/synnefo/latest/index.html)
 2. [Kamaki](https://www.synnefo.org/docs/kamaki/latest/index.html), stick to 0.13rc3
+   if needed to update to 0.13.1, use this on python code: https://www.synnefo.org/docs/kamaki/latest/developers/ssl.html#set-ca-certificates-path to ignore warnings/errors for certificate 
 
 ### Hadoop
 1. [M.Noll's guide on ubuntu/debian installation](http://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-multi-node-cluster/)
