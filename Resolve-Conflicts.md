@@ -14,7 +14,9 @@ Instead we can use either of these recipes:
 
 `$ git add <file>`
 
+###Provisions before a troublesome merge
 In case we are preparing to do a particularly difficult merge and want an easy revert:
+
 1. commit our last "known good" code
 
 2. give our commit hash a friendly name (tag) `$ git tag -a orka-0.1.1 -m 'tag as orka-0.1.1 for kamaki 0.13.1'`
