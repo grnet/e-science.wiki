@@ -54,14 +54,9 @@ The test can be performed since the siege tool has been setup successfully on a 
 <br/> 
 The tests elaborate the following aspects:<br/> 
 <b><u>Nginx server<u></b>
-<br/>-- <b>Performance</b> 
-<br/>--- <b>Elapsed time / #Concurrent Users</b>.
-<br/>--- <b>Response time / #Concurrent Users</b>.
-<br/>--- <b>Successful transactions / #Concurrent Users</b>.
-<br/>--- <b>Failed transactions / #Concurrent Users</b>.
-<br/>-- <b>Load</b> 
-<br/>--- <b>Elapsed time / #Concurrent requests</b>.
-<br/>--- <b>Response time / #Concurrent requests</b>.
-<br/>--- <b>Successful transactions / #Concurrent requests</b>.
-<br/>--- <b>Failed transactions / #Concurrent requests</b>.
+<br/>-- <b>Performance & Load</b> 
+<br/>--- Elapsed time / #Concurrent Users
+<br/>--- Response time / #Concurrent Users
+<br/>--- Successful transactions / #Concurrent Users
+<br/>--- Failed transactions / #Concurrent Users
 <p>
