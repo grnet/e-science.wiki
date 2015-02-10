@@ -1,6 +1,7 @@
 Performance  measures include elapsed time of the test, the amount of data transferred ( including headers ), the response time of the  server,  its  transaction rate,  its  throughput,  its  concurrency and the number of times it returned OK. <br/>
 These measures are quantified and reported at the end of each run. <br/>
-             ** Siege 2.60
+
+       ** Siege 2.60
        ** Preparing 100 concurrent users for battle.
        The server is now under siege...done
        Transactions:                    339 hits
