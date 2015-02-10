@@ -1,4 +1,4 @@
-<h2>Intoduction - about this page</h2>
+<h2>Introduction</h2>
 <p align="justify">
 The purpose of this page is to present a set of different aspects that refer to the the testing processes of the Orka system (v.0.1.1). The testing processes focus on the following categories:<br/>
 &nbsp;&nbsp;1. Performance and load testing<br/>
@@ -8,7 +8,7 @@ In the next sections there is the overview of the testing activities that have b
 <h2>Performance and load testing</h2>
 <h3>About the tool</h3>
 <p align="justify">
-In terms of 'Performance and load testing', the technical team used the siege tool (v3.0.9), that constitutes an open source stress / regression test and benchmark utility. The tool is available, for free, online at http://www.joedog.org/siege-home/. <br/>
+In terms of 'Performance and load testing', the technical team used the siege tool (v3.0.9), that constitutes an open source stress / regression test and benchmark utility. The tool is available, for free, online at http://www.joedog.org/siege-home/ . <br/>
 <b>Siege commands</b>
 </p>
 `siege --help`<br/>
