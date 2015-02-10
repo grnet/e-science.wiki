@@ -42,7 +42,7 @@ In terms of 'Performance and load testing', the technical team used the siege to
 &nbsp;&nbsp;&nbsp;&nbsp;`  -T, --content-type="text" Sets Content-Type in request`
 
 <p align="justify">
-Regarding the analysis of the results, there is the corresponding wikipage @ , which presents in detail the meaning of each result, by helping the user to interpret the results.
+Regarding the analysis of the results, there is the corresponding wikipage @ https://github.com/grnet/e-science/wiki/Siege-Tool:-results-interpretation , which presents in detail the meaning of each result, by helping the user to interpret the results.
 </p>
 <h3>Setup of tests & configurations</h3>
 <p align="justify">
