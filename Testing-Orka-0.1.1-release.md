@@ -11,30 +11,30 @@ In terms of 'Performance and load testing', the technical team used the siege to
 
 </p>
 
-`<table>
+<table>
 <thead>
 <th>Siege commands</th>
 </thead>
 <tbody>
 <tr> 
 <td style="font-family: Consolas; font-style: normal">
-Help: The online help is pretty straight forward ( siege --help ):
-Usage: siege [options]
-  Options:
-    -V, --version        VERSION, prints version number to screen.
-    -h, --help           HELP, prints this section.
-    -v, --verbose        VERBOSE, prints notification to screen.
-    -c, --concurrent=NUM CONCURRENT users, default is 10
-    -u, --url="URL"      URL, a single user defined URL for stress testing.
-    -i, --internet       INTERNET user simulation, hits the URLs randomly.
-    -b, --benchmark      BENCHMARK, signifies no delay for time testing.
-    -t, --times=NUM      TIMES, number of times to run the test, default is 25
-    -t, --time=NUMm      TIME based testing where "m" is the modifier S, M, or H
-                         no space between NUM and "m", ex: --time=1H, 1 hour test.
-    -f, --file=FILE      FILE, change the configuration file to file.
-    -l, --log            LOG, logs the transaction to PREFIX/var/siege.log
-    -m, --mark="text"    MARK, mark the log file with a string separator.
-    -d, --delay=NUM      Time DELAY, random delay between 1 and num designed
+`Help: The online help is pretty straight forward ( siege --help ):`<br/>
+`Usage: siege [options]`<br/>
+&nbsp;&nbsp;&nbsp;`Options:`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-V, --version        VERSION, prints version number to screen.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-h, --help           HELP, prints this section.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-v, --verbose        VERBOSE, prints notification to screen.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-c, --concurrent=NUM CONCURRENT users, default is 10`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-u, --url="URL"      URL, a single user defined URL for stress testing.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-i, --internet       INTERNET user simulation, hits the URLs randomly.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-b, --benchmark      BENCHMARK, signifies no delay for time testing.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-t, --times=NUM      TIMES, number of times to run the test, default is 25`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-t, --time=NUMm      TIME based testing where "m" is the modifier S, M, or H`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;` no space between NUM and "m", ex: --time=1H, 1 hour test.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-f, --file=FILE      FILE, change the configuration file to file.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-l, --log            LOG, logs the transaction to PREFIX/var/siege.log`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-m, --mark="text"    MARK, mark the log file with a string separator.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-d, --delay=NUM      Time DELAY, random delay between 1 and num designed`<br/>
 </td>
 </tr>
 </tbody>
