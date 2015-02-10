@@ -6,6 +6,7 @@ The purpose of this page is to present a set of different aspects that refer to 
 In the next sections there is the overview of the testing activities that have been performed, by aiming to extract basic conclusions with respect to the performance of the system, as well as its operational capabilities.
 </p>
 <h2>Performance and load testing</h2>
+<h3>About the tool</h3>
 <p align="justify">
 In terms of 'Performance and load testing', the technical team used the siege tool (v3.0.9), that constitutes an open source stress / regression test and benchmark utility. The tool is available, for free, online at http://www.joedog.org/siege-home/. <br/>
 </p>
@@ -41,3 +42,7 @@ In terms of 'Performance and load testing', the technical team used the siege to
 <p align="justify">
 Regarding the analysis of the results, there is the corresponding wikipage @https://github.com/grnet/e-science/wiki/SIEGE-RESULTS-INTERPRETATION, which presents in detail the meaning of each result, by helping the user to interpret the results.
 </p>
+<h3>List of tests</h3>
+<p align="justify">
+
+<p>
