@@ -1,7 +1,7 @@
 <h2>Intoduction - about this page</h2>
 <p align="justify">
 The purpose of this page is to present a set of different aspects that refer to the the testing processes of the Orka system (v.0.1.1). The testing processes focus on the following categories:<br/>
-&nbsp;&nbsp;1. Performance and load testing
+&nbsp;&nbsp;1. Performance and load testing<br/>
 &nbsp;&nbsp;2. User extensive testing<br/>
 In the next sections there is the overview of the testing activities that have been performed, by aiming to extract basic conclusions with respect to the performance of the system, as well as its operational capabilities.
 </p>
