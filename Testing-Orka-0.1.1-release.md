@@ -38,5 +38,5 @@ In terms of 'Performance and load testing', the technical team used the siege to
 </tbody>
 </table>
 <p align="justify">
-Regarding the analysis of the results, there is the corresponding [wikipage](http://google.com) which presents in detail the meaning of each result, by helping the user to interpret the results.
+Regarding the analysis of the results, there is the corresponding  which presents in detail the meaning of each result, by helping the user to interpret the results.
 </p>
