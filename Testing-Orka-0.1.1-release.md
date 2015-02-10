@@ -44,5 +44,16 @@ Regarding the analysis of the results, there is the corresponding wikipage @http
 </p>
 <h3>List of tests</h3>
 <p align="justify">
-
+The test can be performed since the siege tool has been setup successfully on a Unix environment. In our case the tool has been installed on Debian OS. We performed a set of performance and load tests on the following endpoints:<br/>
+<br/>- Nginx server @ http://83.212.119.180
+<br/>- uWSGI
+<br/>- RabbitMQ(?)
+<br/>- Celery(?)
+<br/> 
+The tests elaborate the following aspects:<br/> 
+<b><u>Nginx server<u></b>
+<br/> - Performance in term of 'Elapsed time' depending on the 'Total Number of concurrent users' [Elapsed time / #Concurrent Users].
+<br/> - Performance in term of 'Response time' depending on the 'Total Number of concurrent users' [Response time / #Concurrent Users].
+<br/> - Performance in term of 'Successful transactions' depending on the 'Total Number of concurrent users' [Successful transactions / #Concurrent Users].
+<br/> - Performance in term of 'Failed transactions' depending on the 'Total Number of concurrent users' [Failed transactions / #Concurrent Users].
 <p>
