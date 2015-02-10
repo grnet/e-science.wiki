@@ -1,6 +1,6 @@
-Performance  measures include elapsed time of the test, the amount of data transferred ( including headers ), the response time of the  server,  its  transaction rate,  its  throughput,  its  concurrency and the number of times it returned OK. 
-These measures are quantified and reported at the end of each run.  The reporting format is modeled after Lincoln Stein's torture.pl script:`
-       ** Siege 2.60
+Performance  measures include elapsed time of the test, the amount of data transferred ( including headers ), the response time of the  server,  its  transaction rate,  its  throughput,  its  concurrency and the number of times it returned OK. <br/>
+These measures are quantified and reported at the end of each run. <br/>
+             ** Siege 2.60
        ** Preparing 100 concurrent users for battle.
        The server is now under siege...done
        Transactions:                    339 hits
@@ -15,7 +15,7 @@ These measures are quantified and reported at the end of each run.  The reportin
        Failed transactions:              26
        Longest transaction:           17.77 secs
        Shortest transaction:           0.37 secs
-`
+
        Transactions
               The  number  of  server hits.  In the example, 25 simulated users [ -c25 ]
               each hit the server 10 times [ -r10 ], a total of 250 transactions. It  is
