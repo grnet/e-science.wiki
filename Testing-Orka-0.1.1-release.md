@@ -56,15 +56,15 @@ The tests elaborate the following aspects:<br/>
 <br/>-- <b>Performance & Load</b> 
 <br/>--- [Elapsed time (sec)] - [#Concurrent requests / sec]
 <br/>--- [Response time (sec)] - [#Concurrent requests / sec]
-<br/>--- [Successful transactions (%)] - #Concurrent requests / sec]
-<br/>--- [Failed transactions (%)] - [#Concurrent requests / sec]
+<br/>--- [#Successful transactions] - [#Concurrent requests / sec]
+<br/>--- [#Failed transactions] - [#Concurrent requests / sec]
 <br/>
 <b><u>uWSGI - Web Gateway<u></b>
 <br/>-- <b>Performance & Load</b> 
 <br/>--- [Elapsed time (sec)] - [#Concurrent calls / sec]
 <br/>--- [Response time (sec)] - [#Concurrent calls / sec]
-<br/>--- [Successful transactions (%)] - [#Concurrent calls / sec]
-<br/>--- [Failed transactions (%)] - [#Concurrent calls / sec]
+<br/>--- [#Successful transactions] - [#Concurrent calls / sec]
+<br/>--- [#Failed transactions] - [#Concurrent calls / sec]
 <br/>
 <b><u>Celery Task Manager<u></b>
 <br/>-- <b>Performance & Load</b> 
