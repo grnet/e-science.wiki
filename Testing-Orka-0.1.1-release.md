@@ -42,21 +42,32 @@ In terms of 'Performance and load testing', the technical team used the siege to
 &nbsp;&nbsp;&nbsp;&nbsp;`  -T, --content-type="text" Sets Content-Type in request`
 
 <p align="justify">
-Regarding the analysis of the results, there is the corresponding wikipage @ https://github.com/grnet/e-science/wiki/SIEGE-RESULTS-INTERPRETATION, which presents in detail the meaning of each result, by helping the user to interpret the results.
+Regarding the analysis of the results, there is the corresponding wikipage @ , which presents in detail the meaning of each result, by helping the user to interpret the results.
 </p>
 <h3>Setup of tests & configurations</h3>
 <p align="justify">
 The test can be performed since the siege tool has been setup successfully on a Unix environment. In our case the tool has been installed on Debian OS. We performed a set of performance and load tests on the following endpoints:
 <br/>- Nginx server @ http://83.212.119.180
 <br/>- uWSGI
-<br/>- RabbitMQ(?)
 <br/>- Celery(?)
 <br/> 
 The tests elaborate the following aspects:<br/> 
 <b><u>Nginx server<u></b>
 <br/>-- <b>Performance & Load</b> 
-<br/>--- Elapsed time / #Concurrent Users
-<br/>--- Response time / #Concurrent Users
-<br/>--- Successful transactions / #Concurrent Users
-<br/>--- Failed transactions / #Concurrent Users
+<br/>--- [Elapsed time (sec)] - [#Concurrent requests / sec]
+<br/>--- [Response time (sec)] - [#Concurrent requests / sec]
+<br/>--- [Successful transactions (%)] - #Concurrent requests / sec]
+<br/>--- [Failed transactions (%)] - [#Concurrent requests / sec]
+<br/>
+<b><u>uWSGI - Web Gateway<u></b>
+<br/>-- <b>Performance & Load</b> 
+<br/>--- [Elapsed time (sec)] - [#Concurrent calls / sec]
+<br/>--- [Response time (sec)] - [#Concurrent calls / sec]
+<br/>--- [Successful transactions (%)] - [#Concurrent calls / sec]
+<br/>--- [Failed transactions (%)] - [#Concurrent calls / sec]
+<br/>
+<b><u>Celery Task Manager<u></b>
+<br/>-- <b>Performance & Load</b> 
+<br/>--- .... [TBD]
+<br/>--- .... [TBD]
 <p>
