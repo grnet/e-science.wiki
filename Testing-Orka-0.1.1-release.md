@@ -10,7 +10,8 @@ In the next sections there is the overview of the testing activities that have b
 In terms of 'Performance and load testing', the technical team used the siege tool (v3.0.9), that constitutes an open source stress / regression test and benchmark utility. The tool is available, for free, online at http://www.joedog.org/siege-home/. <br/>
 
 </p>
-<table>
+
+`<table>
 <thead>
 <th>Siege commands</th>
 </thead>
@@ -37,6 +38,4 @@ Usage: siege [options]
 </td>
 </tr>
 </tbody>
-</table>
-
-
+</table>`
