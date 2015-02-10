@@ -49,7 +49,6 @@ Regarding the analysis of the results, there is the corresponding wikipage @ htt
 The test can be performed since the siege tool has been setup successfully on a Unix environment. In our case the tool has been installed on Debian OS. We performed a set of performance and load tests on the following endpoints:
 <br/>- Nginx server @ http://83.212.119.180
 <br/>- uWSGI
-<br/>- Celery(?)
 <br/> 
 The tests elaborate the following aspects:<br/> 
 <b><u>Nginx server<u></b>
@@ -66,8 +65,4 @@ The tests elaborate the following aspects:<br/>
 <br/>--- [#Successful transactions] - [#Concurrent calls / sec]
 <br/>--- [#Failed transactions] - [#Concurrent calls / sec]
 <br/>
-<b><u>Celery Task Manager<u></b>
-<br/>-- <b>Performance & Load</b> 
-<br/>--- .... [TBD]
-<br/>--- .... [TBD]
 <p>
