@@ -9,4 +9,15 @@ In the next sections there is the overview of the testing activities that have b
 <p align="justify">
 In terms of 'Performance and load testing', the technical team used the siege tool (v3.0.9), that constitutes an open source stress / regression test and benchmark utility. The tool is available, for free, online at http://www.joedog.org/siege-home/. <br/>
 
+<table>
+<thead>
+<th> </th>
+</thead>
+<tbody>
+<tr> 
+<td></td>
+</tr>
+</tbody>
+</table>
+
 </p>
