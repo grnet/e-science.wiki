@@ -19,8 +19,9 @@ In terms of 'Performance and load testing', the technical team used the siege to
 <tr> 
 <td>
 
-`Help: The online help is pretty straight forward ( siege --help ):`<br/>
+`Help: The online help is pretty straight forward ( siege --help ):`
 `Usage: siege [options]`<br/>
+
 &nbsp;&nbsp;&nbsp;`Options:`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`-V, --version        VERSION, prints version number to screen.`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`-h, --help           HELP, prints this section.`<br/>
