@@ -9,36 +9,35 @@ In the next sections there is the overview of the testing activities that have b
 <p align="justify">
 In terms of 'Performance and load testing', the technical team used the siege tool (v3.0.9), that constitutes an open source stress / regression test and benchmark utility. The tool is available, for free, online at http://www.joedog.org/siege-home/. <br/>
 </p>
-` siege --help
-SIEGE 3.0.9
-Usage: siege [options]
-       siege [options] URL
-       siege -g URL
-Options:
-  -V, --version             VERSION, prints the version number.
-  -h, --help                HELP, prints this section.
-  -C, --config              CONFIGURATION, show the current config.
-  -v, --verbose             VERBOSE, prints notification to screen.
-  -q, --quiet               QUIET turns verbose off and suppresses output.
-  -g, --get                 GET, pull down HTTP headers and display the
-                            transaction. Great for application debugging.
-  -c, --concurrent=NUM      CONCURRENT users, default is 10
-  -i, --internet            INTERNET user simulation, hits URLs randomly.
-  -b, --benchmark           BENCHMARK: no delays between requests.
-  -t, --time=NUMm           TIMED testing where "m" is modifier S, M, or H
-                            ex: --time=1H, one hour test.
-  -r, --reps=NUM            REPS, number of times to run the test.
-  -f, --file=FILE           FILE, select a specific URLS FILE.
-  -R, --rc=FILE             RC, specify an siegerc file
-  -l, --log[=FILE]          LOG to FILE. If FILE is not specified, the
-                            default is used: PREFIX/var/siege.log
-  -m, --mark="text"         MARK, mark the log file with a string.
-  -d, --delay=NUM           Time DELAY, random delay before each requst
-                            between 1 and NUM. (NOT COUNTED IN STATS)
-  -H, --header="text"       Add a header to request (can be many)
-  -A, --user-agent="text"   Sets User-Agent in request
-  -T, --content-type="text" Sets Content-Type in request
-`
+
+<table>
+<thead>
+<th>Siege commands</th>
+</thead>
+<tbody>
+<tr> 
+<td style="font-family: Consolas; font-style: normal">
+`Help: The online help is pretty straight forward ( siege --help ):`<br/>
+`Usage: siege [options]`<br/>
+&nbsp;&nbsp;&nbsp;`Options:`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-V, --version        VERSION, prints version number to screen.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-h, --help           HELP, prints this section.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-v, --verbose        VERBOSE, prints notification to screen.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-c, --concurrent=NUM CONCURRENT users, default is 10`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-u, --url="URL"      URL, a single user defined URL for stress testing.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-i, --internet       INTERNET user simulation, hits the URLs randomly.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-b, --benchmark      BENCHMARK, signifies no delay for time testing.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-t, --times=NUM      TIMES, number of times to run the test, default is 25`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-t, --time=NUMm      TIME based testing where "m" is the modifier S, M, or H`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;` no space between NUM and "m", ex: --time=1H, 1 hour test.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-f, --file=FILE      FILE, change the configuration file to file.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-l, --log            LOG, logs the transaction to PREFIX/var/siege.log`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-m, --mark="text"    MARK, mark the log file with a string separator.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;`-d, --delay=NUM      Time DELAY, random delay between 1 and num designed`<br/>
+</tda>
+</tr>
+</tbody>
+</table>
 <p align="justify">
 Regarding the analysis of the results, there is the corresponding wikipage @https://github.com/grnet/e-science/wiki/SIEGE-RESULTS-INTERPRETATION, which presents in detail the meaning of each result, by helping the user to interpret the results.
 </p>
