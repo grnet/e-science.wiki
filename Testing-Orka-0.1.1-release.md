@@ -40,11 +40,11 @@ In terms of 'Performance and load testing', the technical team used the siege to
 </tbody>
 </table>
 <p align="justify">
-Regarding the analysis of the results, there is the corresponding wikipage @https://github.com/grnet/e-science/wiki/SIEGE-RESULTS-INTERPRETATION, which presents in detail the meaning of each result, by helping the user to interpret the results.
+Regarding the analysis of the results, there is the corresponding wikipage @ https://github.com/grnet/e-science/wiki/SIEGE-RESULTS-INTERPRETATION, which presents in detail the meaning of each result, by helping the user to interpret the results.
 </p>
 <h3>List of tests</h3>
 <p align="justify">
-The test can be performed since the siege tool has been setup successfully on a Unix environment. In our case the tool has been installed on Debian OS. We performed a set of performance and load tests on the following endpoints:<br/>
+The test can be performed since the siege tool has been setup successfully on a Unix environment. In our case the tool has been installed on Debian OS. We performed a set of performance and load tests on the following endpoints:
 <br/>- Nginx server @ http://83.212.119.180
 <br/>- uWSGI
 <br/>- RabbitMQ(?)
