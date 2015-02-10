@@ -54,12 +54,14 @@ The test can be performed since the siege tool has been setup successfully on a 
 <br/> 
 The tests elaborate the following aspects:<br/> 
 <b><u>Nginx server<u></b>
-<br/>- <b>Performance</b> in terms of 'Elapsed time' depending on the 'Total Number of concurrent users' <b>[Elapsed time / #Concurrent Users]</b>.
-<br/>- <b>Performance</b> in terms of 'Response time' depending on the 'Total Number of concurrent users' <b>[Response time / #Concurrent Users]</b>.
-<br/>- <b>Performance</b> in terms of 'Successful transactions' depending on the 'Total Number of concurrent users' [Successful transactions / #Concurrent Users].
-<br/> - <b>Performance</b> in terms of 'Failed transactions' depending on the 'Total Number of concurrent users' <b>[Failed transactions / #Concurrent Users]</b>.
-<br/>- <b>Load</b> in terms of 'Elapsed time' depending on the 'Total Number of concurrent requests' <b>[Elapsed time / #Concurrent requests]</b>.
-<br/>- <b>Load</b> in terms of 'Response time' depending on the 'Total Number of concurrent requests' <b>[Response time / #Concurrent requests]</b>.
-<br/>- <b>Load</b> in terms of 'Successful transactions' depending on the 'Total Number of concurrent requests' [Successful transactions / #Concurrent requests].
-<br/> - <b>Load</b> in terms of 'Failed transactions' depending on the 'Total Number of concurrent users' <b>[Failed transactions / #Concurrent requests]</b>.
+<br/>-- <b>Performance</b> 
+<br/>--- <b>Elapsed time / #Concurrent Users</b>.
+<br/>--- <b>Response time / #Concurrent Users</b>.
+<br/>--- <b>Successful transactions / #Concurrent Users</b>.
+<br/>--- <b>Failed transactions / #Concurrent Users</b>.
+<br/>-- <b>Load</b> 
+<br/>--- <b>Elapsed time / #Concurrent requests</b>.
+<br/>--- <b>Response time / #Concurrent requests</b>.
+<br/>--- <b>Successful transactions / #Concurrent requests</b>.
+<br/>--- <b>Failed transactions / #Concurrent requests</b>.
 <p>
