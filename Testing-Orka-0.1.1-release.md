@@ -30,7 +30,7 @@ In terms of 'Performance and load testing', the technical team used the siege to
 &nbsp;&nbsp;&nbsp;&nbsp;`-b, --benchmark      BENCHMARK, signifies no delay for time testing.`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`-t, --times=NUM      TIMES, number of times to run the test, default is 25`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`-t, --time=NUMm      TIME based testing where "m" is the modifier S, M, or H`<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;` no space between NUM and "m", ex: --time=1H, 1 hour test.`<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;` no space between NUM and "m", ex: --time=1H, 1 hour test.`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`-f, --file=FILE      FILE, change the configuration file to file.`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`-l, --log            LOG, logs the transaction to PREFIX/var/siege.log`<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;`-m, --mark="text"    MARK, mark the log file with a string separator.`<br/>
