@@ -57,4 +57,6 @@ The tests elaborate the following aspects:<br/>
 <br/>--- [#Successful transactions] - [#Concurrent requests / sec]
 <br/>--- [#Failed transactions] - [#Concurrent requests / sec]
 <br/>
+<b><u>uWSGI<u></b>
+Regarding the uWSGI there was no particular test for now, since we have to setup some dummy endpoints that will implement a set of back-end operations. Through these operations it will be able to perform particular performance and load test by using siege tool.
 <p>
