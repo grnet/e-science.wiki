@@ -48,7 +48,6 @@ Regarding the analysis of the results, there is the corresponding wikipage @ htt
 <p align="justify">
 The test can be performed since the siege tool has been setup successfully on a Unix environment. In our case the tool has been installed on Debian OS. We performed a set of performance and load tests on the following endpoints:
 <br/>- Nginx server @ http://83.212.119.180
-<br/>- uWSGI
 <br/> 
 The tests elaborate the following aspects:<br/> 
 <b><u>Nginx server<u></b>
@@ -57,12 +56,5 @@ The tests elaborate the following aspects:<br/>
 <br/>--- [Response time (sec)] - [#Concurrent requests / sec]
 <br/>--- [#Successful transactions] - [#Concurrent requests / sec]
 <br/>--- [#Failed transactions] - [#Concurrent requests / sec]
-<br/>
-<b><u>uWSGI - Web Gateway<u></b>
-<br/>-- <b>Performance & Load</b> 
-<br/>--- [Transaction rate (trans/sec)] - [#Concurrent calls / sec]
-<br/>--- [Response time (sec)] - [#Concurrent calls / sec]
-<br/>--- [#Successful transactions] - [#Concurrent calls / sec]
-<br/>--- [#Failed transactions] - [#Concurrent calls / sec]
 <br/>
 <p>
