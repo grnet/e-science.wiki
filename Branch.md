@@ -37,7 +37,7 @@ Can also `git merge --no-ff <new_branch>` if you prefer to retain all commit his
 eg. `git push origin --delete ES259`  
 alternative `git push origin :ES259`
 
-#### Remove tracking for remotes branches that have been removed
+#### Clear tracking for remotes branches that have been removed
 `git remote prune <remote>`  
 eg. `git remote prune origin`
 
