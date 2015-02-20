@@ -23,7 +23,8 @@ Can get info about remotes with `git remote -v`
 ### Track new remote
 `git branch --set-upstream <remote>/<new_branch>`  
 eg `git branch --set-upstream origin/ES259`  
-Now you can push / pull to the correct tracked branch without having to explicitly specify it.
+Now you can push / pull to the correct tracked branch without having to explicitly specify it.  
+Can get info about tracking relations with `git branch -vv`
 
 ### Merge from new branch
 ```shell
