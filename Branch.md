@@ -26,5 +26,20 @@ Now you can push / pull to the correct tracked branch without having to explicit
 
 ### Merge from new branch
 ```shell
+git fetch <remote>
 git merge <remote>/<new_branch>
 ```
+Can also `git merge --no-ff <new_branch>` if you prefer to retain all commit history.  
+
+#### Delete remote branch
+`git push <remote> --delete <new_branch>`
+eg. `git push origin --delete ES259`  
+alternative `git push origin :ES259`
+
+#### Remove tracking for remotes branches that have been removed
+`git remote prune <remote>`
+eg. `git remote prune origin`
+
+#### Remove local branch
+`git branch -d <new_branch>`
+eg. `git branch -d ES259`
