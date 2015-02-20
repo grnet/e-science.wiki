@@ -44,3 +44,5 @@ eg. `git remote prune origin`
 #### Remove local branch
 `git branch -d <new_branch>`  
 eg. `git branch -d ES259`
+
+[Top](#workflow-outline)
