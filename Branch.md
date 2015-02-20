@@ -1,4 +1,5 @@
 ## Workflow outline
+How to: 
 * branch locally
 * push new branch to remote
 * merge from new branch
@@ -32,14 +33,14 @@ git merge <remote>/<new_branch>
 Can also `git merge --no-ff <new_branch>` if you prefer to retain all commit history.  
 
 #### Delete remote branch
-`git push <remote> --delete <new_branch>`
+`git push <remote> --delete <new_branch>`  
 eg. `git push origin --delete ES259`  
 alternative `git push origin :ES259`
 
 #### Remove tracking for remotes branches that have been removed
-`git remote prune <remote>`
+`git remote prune <remote>`  
 eg. `git remote prune origin`
 
 #### Remove local branch
-`git branch -d <new_branch>`
+`git branch -d <new_branch>`  
 eg. `git branch -d ES259`
