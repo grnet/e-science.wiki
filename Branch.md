@@ -1,12 +1,12 @@
 ## Workflow outline
 How to: 
-* [branch locally](###create-a-local-branch)
-* [push new branch to remote](###push-new-local-branch-to-remote)
-* [setup tracking for easier push / pull](###track-new-remote)
-* [merge from new branch](###merge-from-new-branch)
-* (optional) [remove remote branch](####delete-remote-branch)
-* (optional) [cleanup tracking for removed branches](####clear-tracking-for-remote-branches-that-have-been-removed)
-* (optional) [delete local branch](####remove-local-branch)
+* [branch locally](#create-a-local-branch)
+* [push new branch to remote](#push-new-local-branch-to-remote)
+* [setup tracking for easier push / pull](#track-new-remote)
+* [merge from new branch](#merge-from-new-branch)
+* (optional) [remove remote branch](#delete-remote-branch)
+* (optional) [cleanup tracking for removed branches](#clear-tracking-for-remote-branches-that-have-been-removed)
+* (optional) [delete local branch](#remove-local-branch)
 
 ***
 
