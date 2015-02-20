@@ -14,3 +14,17 @@
 `git checkout -b <new_branch> <source>`  
 eg. `git checkout -b ES259 develop`
 
+### Push new local branch to remote
+`git push <remote> <new_local>[:<new_remote_branch_name>]`  
+eg `git push origin ES259:ES259`  
+Can get info about remotes with `git remote -v`
+
+### Track new remote
+`git branch --set-upstream <remote>/<new_branch>`  
+eg `git branch --set-upstream origin/ES259`  
+Now you can push / pull to the correct tracked branch without having to explicitly specify it.
+
+### Merge from new branch
+```shell
+git merge <remote>/<new_branch>
+```
