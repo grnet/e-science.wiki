@@ -15,17 +15,20 @@ How to:
 eg. `git checkout -b ES259 develop`
 
 ### Push new local branch to remote
+While on new branch (check with git status).  
 `git push <remote> <new_local>[:<new_remote_branch_name>]`  
 eg `git push origin ES259:ES259`  
 Can get info about remotes with `git remote -v`
 
 ### Track new remote
+While on new branch (check with git status).  
 `git branch --set-upstream <remote>/<new_branch>`  
 eg `git branch --set-upstream origin/ES259`  
 Now you can push / pull to the correct tracked branch without having to explicitly specify it.  
 Can get info about tracking relations with `git branch -vv`
 
 ### Merge from new branch
+While on branch you want to merge into from new branch.  
 ```shell
 git fetch <remote>
 git merge <remote>/<new_branch>
