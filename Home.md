@@ -32,3 +32,8 @@ http://agile.escience.grnet.gr:8080/browse/ES-128?focusedCommentId=10590&page=co
 
 ### Grunt task runner (+ uglify/minify task)
 http://agile.escience.grnet.gr:8080/browse/ES-188?focusedCommentId=10685&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10685
+
+### Celery: Distributed Task Queue
+https://celery.readthedocs.org/en/latest/
+
+Warning: Celery requires at least 1GB free of hard disk for its workers to function.
