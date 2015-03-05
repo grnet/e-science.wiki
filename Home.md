@@ -37,3 +37,6 @@ http://agile.escience.grnet.gr:8080/browse/ES-188?focusedCommentId=10685&page=co
 https://celery.readthedocs.org/en/latest/
 
 Warning: Celery requires at least 1GB free of hard disk for its workers to function.
+
+### Development
+1. [How to install Dev Env](https://github.com/grnet/e-science/wiki/Installing-Dev-Environment)
