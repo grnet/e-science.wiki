@@ -22,8 +22,8 @@ Can get info about remotes with `git remote -v`
 
 ### Track new remote
 While on new branch (check with git status).  
-`git branch --set-upstream <remote>/<new_branch>`  
-eg `git branch --set-upstream origin/ES259`  
+`git branch --set-upstream <new_branch> <remote>/<new_branch>`  
+eg `git branch --set-upstream ES259 origin/ES259`  
 Now you can push / pull to the correct tracked branch without having to explicitly specify it.  
 Can get info about tracking relations with `git branch -vv`
 
