@@ -1,4 +1,5 @@
 ## Workflow outline
+Assumes Git 1.7.x (minor changes would be needed for 1.8+)
 How to: 
 * [branch locally](#create-a-local-branch)
 * [push new branch to remote](#push-new-local-branch-to-remote)
