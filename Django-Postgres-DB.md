@@ -20,9 +20,10 @@ and connecting to the database will not be possible.
 
 ENTER without entries for name / email to use defaults.
 
-#### Example of running DDL for updating the schema
-Adding a user_name column to the django models does not automatically update the backend DB.  
-This can be done by the developer following this procedure so there is no loss of existing data.  
+#### Running DDL for updating the schema
+Example of adding a *user_name* column to the django models does not automatically update the backend DB.  
+The developer can run sql against the database to update the schema without loss of existing data.  
+
 At the shell:
 ```shell
 sudo -su postgres psql escience
