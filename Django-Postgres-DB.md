@@ -26,3 +26,9 @@ This can be done by the developer following this procedure so there is no loss o
 ```shell
 sudo -su postgres psql escience
 ```
+last parameter is the database schema we want to connect to.
+```sql
+ALTER TABLE backend_userinfo ADD COLUMN user_name character varying(255) DEFAULT '';
+ALTER TABLE backend_userinfo ALTER COLUMN user_name SET NOT NULL;
+ALTER TABLE backend_userinfo ALTER COLUMN user_name DROP DEFAULT;
+```
