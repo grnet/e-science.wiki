@@ -21,8 +21,8 @@ and connecting to the database will not be possible.
 ENTER without entries for name / email to use defaults.
 
 #### Running DDL for updating the schema
-Example of adding a *user_name* column to the django models does not automatically update the backend DB.  
-The developer can run sql against the database to update the schema without loss of existing data.  
+Example of adding a **user_name** property to the UserInfo Django model; does not automatically update the backend DB (makemigrations, syncdb, migrate don't detect it).  
+The developer can run SQL against the database to update the schema without loss of existing data.  
 
 At the shell:
 ```shell
