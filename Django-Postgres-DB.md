@@ -32,3 +32,6 @@ ALTER TABLE backend_userinfo ADD COLUMN user_name character varying(255) DEFAULT
 ALTER TABLE backend_userinfo ALTER COLUMN user_name SET NOT NULL;
 ALTER TABLE backend_userinfo ALTER COLUMN user_name DROP DEFAULT;
 ```
+```shell
+\q
+```
