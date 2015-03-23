@@ -18,7 +18,7 @@
 
 #### Paths and Path Elements
 
-A Path is a list of Path elements which represents a path to a file, directory or symbolic link
+A Path is a list of Path elements which represents a path to a file, directory of symbolic link
 
 Path elements are non-empty strings. The exact set of valid strings MAY
 be specific to a particular FileSystem implementation.
