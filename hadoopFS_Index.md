@@ -32,6 +32,6 @@ HDFS as these are commonly expected by Hadoop client applications.
 1. [Notation](hadoopFS_notation)
 1. [Model](hadoopFS_model)
 1. [FileSystem class](hadoopFS_filesystem)
-1. [FSDataInputStream class](hadoopFS_fsdatainputstream.md)
+1. [FSDataInputStream class](hadoopFS_fsdatainputstream)
 2. [Testing with the Filesystem specification](hadoopFS_testing)
 2. [Extending the specification and its tests](hadoopFS_extending)
