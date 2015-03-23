@@ -12,6 +12,7 @@ Welcome to the e-science wiki!
 
 ### Hadoop
 1. [M.Noll's guide on ubuntu/debian installation](http://www.michael-noll.com/tutorials/running-hadoop-on-ubuntu-linux-multi-node-cluster/)
+2. [Hadoop Filesystem API contract](hadoopFS_index)
 
 ### Git / Github
 1. [Syncing a fork](https://help.github.com/articles/syncing-a-fork/)
