@@ -28,10 +28,10 @@ model of their data to applications. It does not attempt to formally specify any
 concurrency behaviors of the filesystems, other than to document the behaviours exhibited by
 HDFS as these are commonly expected by Hadoop client applications.
 
-1. [Introduction](hadoopFS_introduction.md)
-1. [Notation](hadoopFS_notation.md)
-1. [Model](hadoopFS_model.md)
-1. [FileSystem class](hadoopFS_filesystem.md)
+1. [Introduction](hadoopFS_introduction)
+1. [Notation](hadoopFS_notation)
+1. [Model](hadoopFS_model)
+1. [FileSystem class](hadoopFS_filesystem)
 1. [FSDataInputStream class](hadoopFS_fsdatainputstream.md)
-2. [Testing with the Filesystem specification](hadoopFS_testing.md)
-2. [Extending the specification and its tests](hadoopFS_extending.md)
+2. [Testing with the Filesystem specification](hadoopFS_testing)
+2. [Extending the specification and its tests](hadoopFS_extending)
