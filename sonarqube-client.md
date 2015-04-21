@@ -28,7 +28,7 @@ http://repo1.maven.org/maven2/org/codehaus/sonar/runner/sonar-runner-dist/
 `sudo unzip sonar-runner-dist-2.4.zip`  
 `sudo rm sonar-runner-dist-2.4.zip`  
 `sudo gedit /opt/sonar-runner-2.4/conf/sonar-runner.properties`  
-4. Add the following to sonar-runner.properties  
+4. Add the following to sonar-runner.properties
 ```
 #Configure here general information about the environment, such as SonarQube DB details for example
 #No information about specific project should appear here
@@ -39,23 +39,45 @@ sonar.host.url=http://83.212.120.11:8008
 #----- PostgreSQL
 sonar.jdbc.url=jdbc:postgresql://83.212.120.11/sonar
 
-#----- MySQL
-#sonar.jdbc.url=jdbc:mysql://localhost:3306/sonar?useUnicode=true&amp;characterEncoding=utf8
-
-#----- Oracle
-#sonar.jdbc.url=jdbc:oracle:thin:@localhost/XE
-
-#----- Microsoft SQLServer
-#sonar.jdbc.url=jdbc:jtds:sqlserver://localhost/sonar;SelectMethod=Cursor
-
 #----- Global database settings
 sonar.jdbc.username=sonar
 sonar.jdbc.password=sonarp@ss
-
-#----- Default source code encoding
-#sonar.sourceEncoding=UTF-8
 
 #----- Security (when 'sonar.forceAuthentication' is set to 'true')
 sonar.login=developer
 sonar.password=escience
 ```
+\5. Update environment variables  
+`sudo gedit ~/.profile`  
+Add  
+`export SONAR_RUNNER_HOME=/opt/sonar-runner-2.4`  
+`PATH="/opt/sonar-runner-2.4/bin:$PATH"` then  
+`sudo gedit ~/.bashrc`  
+Add  
+`export SONAR_RUNNER_HOME=/opt/sonar-runner-2.4`  
+Relog the VM or source them both `. ~/.profile` `. ~/.bashrc`
+
+### Configure the project
+1. Create a sonar-project.properties file at the root of the Java project (<e-science>/pithosfs/java/sonar-project.properties)
+2. Add the following into it  
+```
+# must be unique in a given SonarQube instance
+sonar.projectKey=<your_key>:pithosfs
+# this is the name displayed in the SonarQube UI
+sonar.projectName=pithosFS
+sonar.projectVersion=0.1
+sonar.language=java
+sonar.java.source=1.8
+
+# Path is relative to the sonar-project.properties file. Replace "\" by "/" on Windows.
+# Since SonarQube 4.2, this property is optional if sonar.modules is set. 
+# If not set, SonarQube starts looking for source code from the directory containing 
+# the sonar-project.properties file.
+sonar.sources=.
+
+# Encoding of the source code. Default is default system encoding
+sonar.sourceEncoding=UTF-8
+```
+\<your_key\> must be unique so choose your repo name (eg. sonar.projectKey=ioannisstenos:pithosfs or sonar.projectKey=dimitriskel:pithosfs)
+
+### Eclipse/Aptana plugin
