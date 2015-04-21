@@ -39,5 +39,9 @@ https://celery.readthedocs.org/en/latest/
 
 Warning: Celery requires at least 1GB free of hard disk for its workers to function.
 
+### SonarQube: Code Quality
+SonarQube Server
+Sonar Client
+
 ### Development
 1. [How to install Dev Env](https://github.com/grnet/e-science/wiki/Installing-Dev-Environment)
