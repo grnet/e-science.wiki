@@ -59,7 +59,7 @@ Relog the VM or source them both `. ~/.profile` `. ~/.bashrc`
 
 ### Configure the project
 1. Create a sonar-project.properties file at the root of the Java project (<e-science>/pithosfs/java/sonar-project.properties)
-2. Add the following into it  
+2. Add the following to sonar-project.properties  
 ```
 # must be unique in a given SonarQube instance
 sonar.projectKey=<your_key>:pithosfs
