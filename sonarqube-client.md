@@ -64,7 +64,7 @@ Relog the VM or source them both `. ~/.profile` `. ~/.bashrc`
 # must be unique in a given SonarQube instance
 sonar.projectKey=<your_key>:pithosfs
 # this is the name displayed in the SonarQube UI
-sonar.projectName=pithosFS
+sonar.projectName=<your_key>
 sonar.projectVersion=0.1
 sonar.language=java
 sonar.java.source=1.8
