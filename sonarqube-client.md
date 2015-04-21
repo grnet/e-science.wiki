@@ -28,7 +28,7 @@ http://repo1.maven.org/maven2/org/codehaus/sonar/runner/sonar-runner-dist/
 `sudo unzip sonar-runner-dist-2.4.zip`  
 `sudo rm sonar-runner-dist-2.4.zip`  
 `sudo gedit /opt/sonar-runner-2.4/conf/sonar-runner.properties`  
-4. Add the following to sonar-runner.properties
+4. Replace the contents of sonar-runner.properties with
 ```
 #Configure here general information about the environment, such as SonarQube DB details for example
 #No information about specific project should appear here
