@@ -78,6 +78,19 @@ sonar.sources=.
 # Encoding of the source code. Default is default system encoding
 sonar.sourceEncoding=UTF-8
 ```
-\<your_key\> must be unique so choose your repo name (eg. sonar.projectKey=ioannisstenos:pithosfs or sonar.projectKey=dimitriskel:pithosfs)
+\<your_key\> must be unique so choose your repo name (eg. sonar.projectKey=ioannisstenos:pithosfs or sonar.projectKey=dimitriskel:pithosfs)  
+\3. Running Analysis.  
+Navigate to <e-science>/pithosfs/java/ from shell and  
+`sonar-runner`
 
 ### Eclipse/Aptana plugin
+1. Install the plugin  
+Help > Eclipse Marketplace > Search: sonarqube > Install  
+or   
+Help > Install New Software > Work with: http://dist.sonar-ide.codehaus.org/eclipse/ > Select SonarQube, Java, Python > Install
+2. From inside Eclipse/Aptana Menu > Window > Preferences > SonarQube > Servers > Add/Edit > http://83.212.120.11:8008 > Userame: developer Password: escience > Test Connection > Finish  
+3. Link project to sonarqube project  
+Right-click the java project in Eclipse/Aptana > Configure > Associate with SonarQube: pithosFS  
+then  
+Right-click the java project in Eclipse/Aptana > SonarQube > Analyze to run a local analysis (results won't be uploaded to SonarQube server)  
+You need to shell to <e-science>/pithosfs/java/ and run sonar-runner to update the server.
