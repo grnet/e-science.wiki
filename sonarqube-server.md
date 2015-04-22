@@ -72,7 +72,7 @@ Register as a Linux service:
 `sudo update-rc.d sonar defaults`  
 Start the service  
 `sudo /etc/init.d/sonar start`  
-5. Manage SonarQube Web  
+5. Manage SonarQube WebApp  
 Visit http://83.212.120.11:8008/ > login with administrator account (admin/admin)
 Add python analysis plugin: Settings > System > Update Center > Available Plugins  
 Add a dedicated user: Settings > Users > developer(developer) / escience.
