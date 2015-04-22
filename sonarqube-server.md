@@ -31,17 +31,31 @@ LC_CTYPE = 'en_US.UTF-8'
 CONNECTION LIMIT = -1;
 COMMENT ON DATABASE sonar
 IS 'sonarqube backend database';
-```
+```  
+`sudo nano /etc/postgresql/9.1/main/postgresql.conf`  
+    listen_addresses = '*'  
+`sudo nano /etc/postgres/9.1/main/pg_hba.conf`  
+    # IPv4 local connections:  
+    host    all             all             all                     trust  
+`sudo -u postgres /etc/init.d/postgresql restart`  
 
-### Sonar Runner
-1. Download latest sonar runner from  
-http://repo1.maven.org/maven2/org/codehaus/sonar/runner/sonar-runner-dist/
-2. Save in ~/Downloads (eg. ~/Downloads/sonar-runner-dist-2.4.zip)
-3. `sudo cp ~/Downloads/sonar-runner-dist-2.4.zip /opt/`  
-`cd /opt/`  
-`sudo unzip sonar-runner-dist-2.4.zip`  
-`sudo rm sonar-runner-dist-2.4.zip`  
-`sudo gedit /opt/sonar-runner-2.4/conf/sonar-runner.properties`  
+### SonarQube
+1. Update repository packages  
+`sudo nano /etc/apt/sources.list`  
+Add  
+`deb http://downloads.sourceforge.net/project/sonar-pkg/deb binary/`  
+`sudo apt-get update`  
+2. Install SonarQube  
+`sudo apt-get install sonar`  
+Should install in  /opt/sonar
+3. Edit configuration at  
+/opt/sonar/conf/sonar.properties  
+Set   
+`sonar.jdbc.username=sonar`  
+`sonar.jdbc.password=sonarp@ss`  
+`sonar.jdbc.url=jdbc:postgresql://localhost/sonar`  
+`sonar.web.port=8008`  
+Uncomment the entries if needed.
 4. Replace the contents of sonar-runner.properties with
 ```
 #Configure here general information about the environment, such as SonarQube DB details for example
