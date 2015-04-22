@@ -58,7 +58,7 @@ Add
 Relog the VM or source them both `. ~/.profile` `. ~/.bashrc`
 
 ### Configure the project
-1. Create a sonar-project.properties file at the root of the Java project (<e-science>/pithosfs/java/sonar-project.properties)
+1. Create a sonar-project.properties file at the root of the e-science project (<e-science>/sonar-project.properties)
 2. Add the following to sonar-project.properties  
 ```
 # must be unique in a given SonarQube instance
@@ -80,7 +80,7 @@ sonar.sourceEncoding=UTF-8
 ```
 \<your_key\> must be unique so choose your repo name (eg. sonar.projectKey=ioannisstenos:pithosfs or sonar.projectKey=dimitriskel:pithosfs)  
 \3. Running Analysis.  
-Navigate to <e-science>/pithosfs/java/ from shell and  
+Navigate to <e-science> from shell and  
 `sonar-runner`
 
 ### Eclipse/Aptana plugin
