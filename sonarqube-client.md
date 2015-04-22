@@ -76,7 +76,7 @@ sonar.py.source=2.7
 # Since SonarQube 4.2, this property is optional if sonar.modules is set. 
 # If not set, SonarQube starts looking for source code from the directory containing 
 # the sonar-project.properties file. . = 'all'
-sonar.sources=ember_django,pithosfs/java
+sonar.sources=ember_django/backend,orka/orka/,pithosfs/java
  
 # Encoding of the source code. Default is default system encoding
 sonar.sourceEncoding=UTF-8
