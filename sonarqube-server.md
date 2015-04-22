@@ -1,5 +1,5 @@
-SonarQube Server has been setup at http://83.212.120.11:8008/
-
+SonarQube Server has been setup at http://83.212.120.11:8008/  
+Service can be managed by `ssh root@83.212.120.11` then `/etc/init.d/sonar start|stop|restart`
 ***
 ### Prerequisites
 1. Java (1.8 recommended)
@@ -56,72 +56,23 @@ Set
 `sonar.jdbc.url=jdbc:postgresql://localhost/sonar`  
 `sonar.web.port=8008`  
 Uncomment the entries if needed.
-4. Replace the contents of sonar-runner.properties with
-```
-#Configure here general information about the environment, such as SonarQube DB details for example
-#No information about specific project should appear here
-
-#----- Default SonarQube server
-sonar.host.url=http://83.212.120.11:8008
-
-#----- PostgreSQL
-sonar.jdbc.url=jdbc:postgresql://83.212.120.11/sonar
-
-#----- Global database settings
-sonar.jdbc.username=sonar
-sonar.jdbc.password=sonarp@ss
-
-#----- Security (when 'sonar.forceAuthentication' is set to 'true')
-sonar.login=developer
-sonar.password=escience
-```
-\5. Update environment variables  
-`sudo gedit ~/.profile`  
-Add  
-`export SONAR_RUNNER_HOME=/opt/sonar-runner-2.4`  
-`PATH="/opt/sonar-runner-2.4/bin:$PATH"` then  
-`sudo gedit ~/.bashrc`  
-Add  
-`export SONAR_RUNNER_HOME=/opt/sonar-runner-2.4`  
-Relog the VM or source them both `. ~/.profile` `. ~/.bashrc`
-
-### Configure the project
-1. Create a sonar-project.properties file at the root of the e-science project (<e-science>/sonar-project.properties)
-2. Add the following to sonar-project.properties  
-```
-# must be unique in a given SonarQube instance
-sonar.projectKey=<your_key>:escience
-# this is the name displayed in the SonarQube UI
-sonar.projectName=<your_key>
-sonar.projectVersion=0.2
-# only one laguage can be specified, if multi-language project do not define this property
-#sonar.language=java
-#sonar.language=py
-sonar.java.source=1.8
-sonar.py.source=2.7
- 
-# Path is relative to the sonar-project.properties file. Replace "\" by "/" on Windows.
-# Since SonarQube 4.2, this property is optional if sonar.modules is set. 
-# If not set, SonarQube starts looking for source code from the directory containing 
-# the sonar-project.properties file. . = 'all'
-sonar.sources=ember_django/backend,orka/orka/,pithosfs/java
- 
-# Encoding of the source code. Default is default system encoding
-sonar.sourceEncoding=UTF-8
-```
-\<your_key\> must be unique so choose your repo name (eg. sonar.projectKey=ioannisstenos:pithosfs or sonar.projectKey=dimitriskel:pithosfs)  
-\3. Running Analysis.  
-Navigate to \<e-science\> from shell and  
-`sonar-runner`
-
-### Eclipse/Aptana plugin
-1. Install the plugin  
-Help > Eclipse Marketplace > Search: sonarqube > Install  
-or   
-Help > Install New Software > Work with: http://dist.sonar-ide.codehaus.org/eclipse/ > Select SonarQube, Java, Python > Install
-2. From inside Eclipse/Aptana Menu > Window > Preferences > SonarQube > Servers > Add/Edit > http://83.212.120.11:8008 > Userame: developer Password: escience > Test Connection > Finish  
-3. Link project to sonarqube project  
-Right-click the java project in Eclipse/Aptana > Configure > Associate with SonarQube: \<your_key\>  
-then  
-Right-click the java project in Eclipse/Aptana > SonarQube > Analyze to run a local analysis (results won't be uploaded to SonarQube server)  
-You need to shell to <e-science>/pithosfs/java/ and run sonar-runner to update the server.
+4. Setup SonarQube as a service  
+`sudo cp /opt/sonar/bin/linux-x86-64/sonar.sh /etc/init.d/sonar`  
+`sudo gedit /etc/init.d/sonar`  
+Insert two new lines:  
+`SONAR_HOME=/opt/sonar`  
+`PLATFORM=linux-x86-64`
+Find and modify these two entries like this:  
+`WRAPPER_CMD="${SONAR_HOME}/bin/${PLATFORM}/wrapper"`  
+`WRAPPER_CONF="${SONAR_HOME}/conf/wrapper.conf"`  
+`PIDDIR="/var/run"`  
+Register as a Linux service:  
+`sudo update-rc.d -f sonar remove`  
+`sudo chmod 755 /etc/init.d/sonar`  
+`sudo update-rc.d sonar defaults`  
+Start the service  
+`sudo /etc/init.d/sonar start`  
+5. Manage SonarQube Web  
+Visit http://83.212.120.11:8008/ > login with administrator account (admin/admin)
+Add python analysis plugin: Settings > System > Update Center > Available Plugins  
+Add a dedicated user: Settings > Users > developer(developer) / escience.
