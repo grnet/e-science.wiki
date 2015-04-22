@@ -80,7 +80,7 @@ sonar.sourceEncoding=UTF-8
 ```
 \<your_key\> must be unique so choose your repo name (eg. sonar.projectKey=ioannisstenos:pithosfs or sonar.projectKey=dimitriskel:pithosfs)  
 \3. Running Analysis.  
-Navigate to <e-science> from shell and  
+Navigate to \<e-science\> from shell and  
 `sonar-runner`
 
 ### Eclipse/Aptana plugin
