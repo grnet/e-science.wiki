@@ -62,19 +62,22 @@ Relog the VM or source them both `. ~/.profile` `. ~/.bashrc`
 2. Add the following to sonar-project.properties  
 ```
 # must be unique in a given SonarQube instance
-sonar.projectKey=<your_key>:pithosfs
+sonar.projectKey=<your_key>:escience
 # this is the name displayed in the SonarQube UI
 sonar.projectName=<your_key>
-sonar.projectVersion=0.1
-sonar.language=java
+sonar.projectVersion=0.2
+# only one laguage can be specified, if multi-language project do not define this property
+#sonar.language=java
+#sonar.language=py
 sonar.java.source=1.8
-
+sonar.py.source=2.7
+ 
 # Path is relative to the sonar-project.properties file. Replace "\" by "/" on Windows.
 # Since SonarQube 4.2, this property is optional if sonar.modules is set. 
 # If not set, SonarQube starts looking for source code from the directory containing 
-# the sonar-project.properties file.
-sonar.sources=.
-
+# the sonar-project.properties file. . = 'all'
+sonar.sources=ember_django,pithosfs/java
+ 
 # Encoding of the source code. Default is default system encoding
 sonar.sourceEncoding=UTF-8
 ```
