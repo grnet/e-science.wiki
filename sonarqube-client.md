@@ -76,7 +76,8 @@ sonar.py.source=2.7
 # Since SonarQube 4.2, this property is optional if sonar.modules is set. 
 # If not set, SonarQube starts looking for source code from the directory containing 
 # the sonar-project.properties file. . = 'all'
-sonar.sources=ember_django/backend,orka/orka/,pithosfs/java
+sonar.sources=webapp/backend,orka/orka/,pithosfs/java
+sonar.exclusions=webapp/frontend/app/libs/**,webapp/frontend/tests/**,webapp/frontend/dist/**
  
 # Encoding of the source code. Default is default system encoding
 sonar.sourceEncoding=UTF-8
@@ -90,7 +91,7 @@ Navigate to \<e-science\> from shell and
 1. Install the plugin  
 Help > Eclipse Marketplace > Search: sonarqube > Install  
 or   
-Help > Install New Software > Work with: http://dist.sonar-ide.codehaus.org/eclipse/ > Select SonarQube, Java, Python > Install
+Help > Install New Software > Work with: http://downloads.sonarsource.com/eclipse/eclipse/ > Select SonarQube, Java, Python > Install
 2. From inside Eclipse/Aptana Menu > Window > Preferences > SonarQube > Servers > Add/Edit > http://83.212.120.11:8008 > Userame: developer Password: escience > Test Connection > Finish  
 3. Link project to sonarqube project  
 Right-click the java project in Eclipse/Aptana > Configure > Associate with SonarQube: \<your_key\>  
