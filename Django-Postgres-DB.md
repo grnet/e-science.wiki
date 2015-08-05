@@ -73,3 +73,17 @@ INSERT INTO backend_publicnewsitem VALUES (2, '2015-06-15 15:35:31+03', 'Ecosyst
 ```shell
 \q
 ```
+
+#### Update saved user data after metadata update
+Example for updating historical data on VRE image metadata change.
+```shell
+psql -U <db_user> -d <db_schema> -h <ip>
+```
+```sql
+UPDATE backend_vreserver SET os_image = 'Redmine-3.0.4' WHERE os_image = 'Deb8-Redmine-Docker';
+UPDATE backend_vreserver SET os_image = 'Mediawiki-1.2.4' WHERE os_image = 'Deb8-Mediawiki-Docker';
+UPDATE backend_vreserver SET os_image = 'Drupal-7.3.7' WHERE os_image = 'Deb8-Drupal-Docker';
+```
+```shell
+\q
+```
