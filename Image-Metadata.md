@@ -1,4 +1,5 @@
-Example for updating VRE images names.(Deb8-\<MainComponent\>-Docker -> \<MainComponent-x.y.z\>)  
+Example for updating VRE images names. 
+(Deb8-\<MainComponent\>-Docker -> \<MainComponent-x.y.z\>)  
 ```shell
 kamaki image list | grep -i "deb8" #get relevant guids
 ```
