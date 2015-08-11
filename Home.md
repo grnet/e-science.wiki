@@ -46,3 +46,6 @@ Warning: Celery requires at least 1GB free of hard disk for its workers to funct
 
 ### Development
 1. [How to install Dev Env](https://github.com/grnet/e-science/wiki/Installing-Dev-Environment)
+
+### Testing
+1. [Test staging VM from backend] (https://github.com/grnet/e-science/wiki/test-staging-backend)
