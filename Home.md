@@ -49,3 +49,4 @@ Warning: Celery requires at least 1GB free of hard disk for its workers to funct
 
 ### Testing
 1. [Test staging VM from backend] (https://github.com/grnet/e-science/wiki/Test-staging-VM-from-backend)
+1. [Create local VM (using some commit)] (https://github.com/grnet/e-science/wiki/Create-local-VM-using-some-commit)
