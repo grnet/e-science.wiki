@@ -7,8 +7,7 @@
 1. Insert database changes (quick: drop, create, sync, insert)  
 `sudo -u postgres psql`  
   * `drop database escience;`  
-  * `create database escience with owner developer;`  
-
+  * `create database escience with owner developer;` 
 `cd ~/Workspace/{{user_repo}}/webapp`  
 `python manage.py syncdb`  
 `cd ~/Workspace/{{user_repo}}/deploy/roles/webserver/files`  
