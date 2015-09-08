@@ -10,7 +10,7 @@
   * create database escience with owner developer; 
 `cd ~/Workspace/{{user_repo}}/webapp`  
 `python manage.py syncdb`  
-`cd ~/Workspace/{{user_repo}}/deploy/roles/webserver/files  
+`cd ~/Workspace/{{user_repo}}/deploy/roles/webserver/files`  
 `sudo -u postgres psql`  
   * \c escience;  
   * \i backend_insert_tables.sql;  
