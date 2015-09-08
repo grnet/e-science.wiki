@@ -1,6 +1,6 @@
 1. nano ~/.kamakirc  
-* update your okeanos token  
-* update orka base_url to http://127.0.0.1  
+- update your okeanos token  
+- update orka base_url to http://127.0.0.1  
 1. Install orka  
 `cd ~/Workspace/{{user_repo}}/orka`  
 `sudo python setup.py install`  
