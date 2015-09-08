@@ -6,14 +6,14 @@
 `sudo python setup.py install`  
 1. Insert database changes (quick: drop, create, sync, insert)  
 `sudo -u postgres psql`  
-  *	drop database escience;  
-  *	create database escience with owner developer;  
+  * drop database escience;  
+  * create database escience with owner developer;  
 `cd ~/Workspace/{{user_repo}}/webapp`  
 `python manage.py syncdb`  
 `cd ~/Workspace/{{user_repo}}/deploy/roles/webserver/files  
 `sudo -u postgres psql`  
-  *	\c escience;  
-  *	\i backend_insert_tables.sql;  
+  * \c escience;  
+  * \i backend_insert_tables.sql;  
 1. Debug-rebuild orka  
 `cd ~/Workspace/{{user_repo}}`  
 `sh debug_rebuild.sh`  
