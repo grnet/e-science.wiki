@@ -4,7 +4,7 @@
 1. Install orka  
 `cd ~/Workspace/{{user_repo}}/orka`  
 `sudo python setup.py install`  
-1. Insert database changes (quick: drop, create, sync, insert)  
+1. Insert database changes (quick way: drop, create, sync, insert)  
   * `sudo -u postgres psql`  
     * `drop database escience;`  
     * `create database escience with owner developer;`  
