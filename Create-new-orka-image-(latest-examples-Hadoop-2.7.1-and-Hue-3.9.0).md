@@ -140,3 +140,58 @@ Rebuild project
 
     cd <project_root>
     . prod_rebuild.sh
+
+
+
+
+## Hue 3.9.0 image creation on top of Hadoop-2.7.1
+
+Create ~okeanos VM with Hadoop-2.7.1 image.
+
+### Installing Hue Dependencies
+
+    apt-get update
+    apt-get install -y ant
+    apt-get install -y gcc g++
+    apt-get install -y libkrb5-dev libmysqlclient-dev
+    apt-get install -y libssl-dev libsasl2-dev libsasl2-modules-gssapi-mit
+    apt-get install -y libsqlite3-dev
+    apt-get install -y libtidy-0.99-0 libxml2-dev libxslt-dev
+    apt-get install -y maven
+    apt-get install -y libldap2-dev libgmp3-dev
+    apt-get install -y python-dev python-simplejson python-setuptools
+    apt-get install postgresql-9.4 postgresql-client-9.4
+
+### Download Hue tar
+
+    wget https://dl.dropboxusercontent.com/u/730827/hue/releases/3.9.0/hue-3.9.0.tgz
+
+### Installing Hue
+
+    tar -xvzf hue-3.9.0.tgz
+    cd hue-3.9.0
+    make install
+
+Hue-3.9.0 is now installed on /usr/local/hue. Image now can be created in the same way described before:
+
+    snf-mkimage --public --print-syspreps -f -u Hue-3.9.0 -t {{token}} -a {{authentication url}} -r Hue-3.9.0 /
+
+
+### Insert Hue into orka_images in database (Staging VM or Database VM for Production)
+
+For the Hue-3.9.0 image:
+
+    sudo -u postgres psql
+    \c escience;
+    INSERT INTO backend_orkaimage VALUES (7, 'Hue-3.9.0', 'b403262a-48d3-49f3-ac85-a0570af7ebf9', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"}}');
+    \q
+
+### Implementation of Hue in backend code (Staging or Production VM)
+In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
+
+    "b403262a-48d3-49f3-ac85-a0570af7ebf9": {"role":"yarn", "tags":"-t postconfig,hueconfig", "image":"hue"},
+
+Rebuild project
+
+    cd <project_root>
+    . prod_rebuild.sh
