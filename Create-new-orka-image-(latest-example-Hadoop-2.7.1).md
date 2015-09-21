@@ -62,7 +62,7 @@ nano /etc/ssh/ssh_config and uncomment/add the following lines:
     UserKnownHostsFile=/dev/null
 
 ### Removing potentially problematic line from /etc/hosts
-nano /etc/hosts file and remove second line (e.g 127.0.1.1  snf-675614). We do this because VM's hostname will be used with the private ip assigned to it for the Hadoop cluster.
+nano /etc/hosts file and remove second line (e.g 127.0.1.1  snf-675614). We do this because VM's hostname will be used with the private ip assigned to it by ~okeanos for the Hadoop cluster.
     
 
 ### Download Hadoop installation files
@@ -105,18 +105,34 @@ For image creation, following command must be executed:
     snf-mkimage --public --print-syspreps -f -u image_name -t {{token}} -a {{authentication url}} -r image_name /
 
 
+### Getting the pithos uuid of a newly created image
 
-## Additions in code and database (Production/Staging VM)
+    kamaki image list | grep <new image name>
 
-### Insert into orka_images in database
+e.g for Hadoop-2.7.1
+
+    kamaki image list | grep Hadoop-2.7.1
+
+will return
+
+    f73644bb-b51c-4a27-90c7-9a4374ffe362 Hadoop-2.7.1
+
+
+## Additions in code and database (Production VM/Staging VM/Database VM)
+
+### Insert into orka_images in database (Staging VM or Database VM for Production)
+
+Insert the newly created image in the database. File <project_root>/deploy/roles/webserver/files/backend_insert_tables.sql can be checked for examples of how a new image (Orka or VRE) is added.
+
+For the Hadoop-2.7.1 image we did the following:
 
     sudo -u postgres psql
     \c escience;
     INSERT INTO backend_orkaimage VALUES (6, 'Hadoop-2.7.1','f73644bb-b51c-4a27-90c7-9a4374ffe362', '{"Debian":{"version":"8.0","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"}}');
     \q
 
-### Implementation in backend code
-cluster_errors_constants.py add the following line inside pithos_images_uuids_properties dictionary
+### Implementation in backend code (Staging or Production VM)
+In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
 
     "f73644bb-b51c-4a27-90c7-9a4374ffe362": {"role":"yarn", "tags":"-t postconfig", "image":"hadoopbase"}
 
