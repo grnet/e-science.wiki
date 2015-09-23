@@ -195,3 +195,104 @@ Rebuild project
 
     cd <project_root>
     . prod_rebuild.sh
+
+
+
+
+## Ecosystem image creation on top of Hue-3.9.0
+
+Create ~okeanos VM with Hue-3.9.0 image.
+
+### Install Pig
+
+    wget http://mirrors.myaegean.gr/apache/pig/latest/pig-0.15.0.tar.gz
+    tar -zxvf pig-0.15.0.tar.gz
+    mv pig-0.15.0/ /usr/local/pig
+
+### Install Oozie
+    
+    apt-get install zip
+    wget http://mirrors.myaegean.gr/apache/oozie/4.1.0/oozie-4.1.0.tar.gz
+    tar -xvzf oozie-4.1.0.tar.gz
+    cd oozie-4.1.0
+    mvn clean package assembly:single -P hadoop-2 -DskipTests
+
+    mkdir Oozie
+    cp -R distro/target/oozie-4.1.0-distro/oozie-4.1.0/ Oozie/
+    cd Oozie/oozie-4.1.0
+    mkdir libext
+    cp -R ../../hadooplibs/hadoop-2/target/hadooplibs/hadooplib-2.3.0.oozie-4.1.0/* libext/
+    cd libext/
+    wget http://dev.sencha.com/deploy/ext-2.2.zip
+    cd ../../
+    mv oozie-4.1.0/ /usr/local/oozie
+    cd /usr/local/oozie/bin
+    ./oozie-setup.sh prepare-war
+
+
+### Install Hbase
+
+    wget http://apache.tsl.gr/hbase/stable/hbase-1.1.2-bin.tar.gz
+    tar -xvzf hbase-1.1.2-bin.tar.gz
+    mv hbase-1.1.2/ /usr/local/hbase
+
+### Install Spark
+
+    wget http://apache.forthnet.gr/spark/spark-1.5.0/spark-1.5.0-bin-hadoop2.6.tgz
+    tar xvzf spark-1.5.0-bin-hadoop2.6.tgz
+    mv spark-1.5.0-bin-hadoop2.6/ /usr/local/spark
+
+
+### Install Sbt
+    echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
+    apt-get install apt-transport-https
+    apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 642AC823
+    apt-get update
+    apt-get install sbt 
+
+### Install Spark Job server
+
+    cd /usr/local/spark
+    git clone https://github.com/spark-jobserver/spark-jobserver.git
+
+### Install Hive
+
+    apt-get install subversion
+    cd  /usr/local/
+    svn co http://svn.apache.org/repos/asf/hive/trunk hive
+    mvn clean package install -DskipTests -Phadoop-2,dist
+    cd conf/
+    cp hive-env.sh.template hive-env.sh
+nano hive-env.sh and add following lines:
+
+    export HIVE_CONF_DIR=$HIVE_HOME/conf
+    export HIVE_AUX_JARS_PATH=$HIVE_HOME/lib
+    export HADOOP_HOME=/usr/local/hadoop
+    cd packaging/target/apache-hive-1.2.0-SNAPSHOT-bin/apache-hive-1.2.0-SNAPSHOT-bin/lib
+    
+    cp -r * /usr/local/hive/lib/
+    apt-get install libpostgresql-jdbc-java
+    ln -s /usr/share/java/postgresql-jdbc4.jar /usr/local/hive/lib/postgresql-jdbc4.jar
+
+
+## Create Ecosystem-on-Hue-3.9.0
+
+    snf-mkimage --public --print-syspreps -f -u Ecosystem-on-Hue-3.9.0 -t {{token}} -a {{authentication url}} -r Ecosystem-on-Hue-3.9.0 /
+
+
+### Insert Hadoop Ecosystem image into orka_images in database (Staging VM or Database VM for Production)
+
+    sudo -u postgres psql
+    \c escience;
+    INSERT INTO backend_orkaimage VALUES (8, 'Ecosystem-on-Hue-3.9.0', 'd82409c1-5db0-49a3-b0da-81ebfaea1012', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"},"Pig":{"version":"0.15.0","help":"http://pig.apache.org/"},"Hive":{"version":"1.2.0","help":"http://hive.apache.org/"},"Hbase":{"version":"1.1.2","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0","help":"http://oozie.apache.org/"},"Spark":{"version":"1.5.0","help":"http://spark.apache.org/"}}');
+    \q
+
+### Implementation of Ecosystem in backend code (Staging or Production VM)
+In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
+
+    "d82409c1-5db0-49a3-b0da-81ebfaea1012": {"role":"yarn", "tags":"-t postconfig,hueconfig,ecoconfig", "image":"ecosystem"},
+
+Rebuild project
+
+    cd <project_root>
+    . prod_rebuild.sh
