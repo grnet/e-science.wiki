@@ -1,4 +1,4 @@
-# Instructions for the creation of hadoop images for orka application.
+# Instructions for creating new Hadoop distributions and making them available through orka.
 
 Instructions include creation of images from Apache distributions (Base Hadoop+Flume, Base Hadoop+Flume+Hue, Enriched Hadoop Ecosystem) and also using the latest cloudera distribution.
 
@@ -117,7 +117,7 @@ e.g for Hadoop-2.7.1
 
 will return
 
-    f73644bb-b51c-4a27-90c7-9a4374ffe362 Hadoop-2.7.1
+    <some_pithos_uuid> Hadoop-2.7.1
 
 
 ## Additions in code and database (Production VM/Staging VM/Database VM)
@@ -131,13 +131,13 @@ For the Hadoop-2.7.1 image we did the following:
 
     sudo -u postgres psql
     \c escience;
-    INSERT INTO backend_orkaimage VALUES (6, 'Hadoop-2.7.1','f73644bb-b51c-4a27-90c7-9a4374ffe362', '{"Debian":{"version":"8.0","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"}}');
+    INSERT INTO backend_orkaimage VALUES (6, 'Hadoop-2.7.1','<hadoop271_pithos_uuid>', '{"Debian":{"version":"8.0","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"}}');
     \q
 
 ### Implementation in backend code (Staging or Production VM)
 In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
 
-    "f73644bb-b51c-4a27-90c7-9a4374ffe362": {"role":"yarn", "tags":"-t postconfig", "image":"hadoopbase"}
+    "<hadoop271_pithos_uuid>": {"role":"yarn", "tags":"-t postconfig", "image":"hadoopbase"}
 
 Rebuild project
 
@@ -186,13 +186,13 @@ For the Hue-3.9.0 image:
 
     sudo -u postgres psql
     \c escience;
-    INSERT INTO backend_orkaimage VALUES (7, 'Hue-3.9.0', 'b403262a-48d3-49f3-ac85-a0570af7ebf9', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"}}');
+    INSERT INTO backend_orkaimage VALUES (7, 'Hue-3.9.0', '<hue390_pithos_uuid>', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"}}');
     \q
 
 ### Implementation of Hue in backend code (Staging or Production VM)
 In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
 
-    "b403262a-48d3-49f3-ac85-a0570af7ebf9": {"role":"yarn", "tags":"-t postconfig,hueconfig", "image":"hue"},
+    "<hue390_pithos_uuid>": {"role":"yarn", "tags":"-t postconfig,hueconfig", "image":"hue"},
 
 Rebuild project
 
@@ -287,13 +287,13 @@ nano hive-env.sh and add following lines:
 
     sudo -u postgres psql
     \c escience;
-    INSERT INTO backend_orkaimage VALUES (8, 'Ecosystem-on-Hue-3.9.0', 'd82409c1-5db0-49a3-b0da-81ebfaea1012', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"},"Pig":{"version":"0.15.0","help":"http://pig.apache.org/"},"Hive":{"version":"1.2.0","help":"http://hive.apache.org/"},"Hbase":{"version":"1.1.2","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0","help":"http://oozie.apache.org/"},"Spark":{"version":"1.5.0","help":"http://spark.apache.org/"}}');
+    INSERT INTO backend_orkaimage VALUES (8, 'Ecosystem-on-Hue-3.9.0', '<ecosystem390_pithos_uuid>', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"},"Pig":{"version":"0.15.0","help":"http://pig.apache.org/"},"Hive":{"version":"1.2.0","help":"http://hive.apache.org/"},"Hbase":{"version":"1.1.2","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0","help":"http://oozie.apache.org/"},"Spark":{"version":"1.5.0","help":"http://spark.apache.org/"}}');
     \q
 
 ### Implementation of Ecosystem in backend code (Staging or Production VM)
 In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
 
-    "d82409c1-5db0-49a3-b0da-81ebfaea1012": {"role":"yarn", "tags":"-t postconfig,hueconfig,ecoconfig", "image":"ecosystem"},
+    "<ecosystem390_pithos_uuid>": {"role":"yarn", "tags":"-t postconfig,hueconfig,ecoconfig", "image":"ecosystem"},
 
 Rebuild project
 
@@ -392,7 +392,7 @@ if asked for “supermin appliance”, choose “Yes”
 #### Database (Postgresql) configurations for oozie:
     su - postgres
     psql
-    CREATE ROLE oozie LOGIN ENCRYPTED PASSWORD 'oozie' NOSUPERUSER INHERIT CREATEDB NOCREATEROLE;
+    CREATE ROLE oozie LOGIN ENCRYPTED PASSWORD 'some_password' NOSUPERUSER INHERIT CREATEDB NOCREATEROLE;
     CREATE DATABASE "oozie" WITH OWNER = oozie ENCODING = 'UTF8' TABLESPACE = pg_default CONNECTION LIMIT = -1;
     \q
     
@@ -424,7 +424,7 @@ if asked for “supermin appliance”, choose “Yes”
 
 #### Create the metastore database and user account:
     sudo -u postgres psql
-    postgres=# CREATE USER hiveuser WITH PASSWORD hiveuser;
+    postgres=# CREATE USER hiveuser WITH PASSWORD 'some_password';
     postgres=# CREATE DATABASE metastore;
     postgres=# \c metastore;
     You are now connected to database 'metastore'.
@@ -467,6 +467,7 @@ where service:
     flume-ng-agent, hive-metastore, hadoop-hdfs-datanode, hive-server2, hadoop-hdfs-namenode, hue, hadoop-hdfs-secondarynamenode, hadoop-mapreduce-historyserver, oozie, hadoop-yarn-nodemanager, hadoop-yarn-proxyserver, spark-history-server, hadoop-yarn-resourcemanager, spark-master, hbase-master, spark-worker, hbase-regionserver, hbase-rest, hbase-thrift
 
 This is required because if Cloudera services are left to boot during cluster creation, the ssh connection from staging/production server to the master VM of the cluster will fail and the cluster will be destroyed.
+
 ## Image creation
 For image creation (Cloudera-CDH-5.4.7), following command must be executed:
 
@@ -476,13 +477,13 @@ For image creation (Cloudera-CDH-5.4.7), following command must be executed:
 
     sudo -u postgres psql
     \c escience;
-    INSERT INTO backend_orkaimage VALUES (9, 'Cloudera-CDH-5.4.7', 'cc86ce72-6cb5-464e-9264-83088fd58921','{"Debian":{"version":"7.8","help":"https://www.debian.org/"},"Hadoop":{"version":"2.6.0-cdh5.4.7","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.5.0-cdh5.4.7","help":"https://flume.apache.org/"},"Hue":{"version":"3.7.0","help":"http://gethue.com/"},"Pig":{"version":"0.12.0-cdh5.4.7","help":"http://pig.apache.org/"},"Hive":{"version":"1.1.0+cdh5.4.7","help":"http://hive.apache.org/"},"Hbase":{"version":"1.0.0-cdh5.4.7","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0-cdh5.4.7","help":"http://oozie.apache.org/"},"Spark":{"version":"1.3.0","help":"http://spark.apache.org/"},"Cloudera":{"version":"5.4.7","help":"http://www.cloudera.com/content/cloudera/en/home.html"}}');
+    INSERT INTO backend_orkaimage VALUES (9, 'Cloudera-CDH-5.4.7', '<cloudera547_pithos_uuid>','{"Debian":{"version":"7.8","help":"https://www.debian.org/"},"Hadoop":{"version":"2.6.0-cdh5.4.7","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.5.0-cdh5.4.7","help":"https://flume.apache.org/"},"Hue":{"version":"3.7.0","help":"http://gethue.com/"},"Pig":{"version":"0.12.0-cdh5.4.7","help":"http://pig.apache.org/"},"Hive":{"version":"1.1.0+cdh5.4.7","help":"http://hive.apache.org/"},"Hbase":{"version":"1.0.0-cdh5.4.7","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0-cdh5.4.7","help":"http://oozie.apache.org/"},"Spark":{"version":"1.3.0","help":"http://spark.apache.org/"},"Cloudera":{"version":"5.4.7","help":"http://www.cloudera.com/content/cloudera/en/home.html"}}');
     \q
 
 ### Implementation in backend code
 cluster_errors_constants.py add the following line inside pithos_images_uuids_properties dictionary
 
-    "cc86ce72-6cb5-464e-9264-83088fd58921": {"role":"cloudera", "tags":"-t preconfig,postconfig", "image":"cloudera"}
+    "<cloudera547_pithos_uuid>": {"role":"cloudera", "tags":"-t preconfig,postconfig", "image":"cloudera"}
 
 Rebuild project
 
