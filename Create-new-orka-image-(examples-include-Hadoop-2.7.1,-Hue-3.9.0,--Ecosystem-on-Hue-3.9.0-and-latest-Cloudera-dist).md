@@ -1,6 +1,6 @@
 # Instructions for creating new Hadoop distributions and making them available through orka.
 
-Instructions include creation of images from Apache distributions (Base Hadoop+Flume, Base Hadoop+Flume+Hue, Enriched Hadoop Ecosystem) and also using the latest cloudera distribution.
+The following instructions cover the creation of ~okeanos images from Apache distributions (Base Hadoop+Flume, Base Hadoop+Flume+Hue, Enriched Hadoop Ecosystem) and also the latest Cloudera distribution.
 
 ## Hadoop Base image (General instructions and example for Hadoop-2.7.1)
 
@@ -8,7 +8,7 @@ Every instruction regarding image creation is executed as root.
 
 ### Set up Debian 8.0 repositories and update/upgrade
 Create VM in ~okeanos with Debian 8.0 image.
-If needed change mirrors in /etc/apt/sources.list, I changed it to:
+If needed change mirrors in /etc/apt/sources.list, for example:
 
     deb http://ftp.gr.debian.org/debian/ jessie main
     deb-src http://ftp.gr.debian.org/debian/ jessie main
@@ -26,7 +26,7 @@ and then
     apt-get upgrade
     apt-get install sudo
 
-### Installing the snf-image creator.
+### Install snf-image creator
 
     nano /etc/apt/sources.list
 Add line: deb http://apt.dev.grnet.gr jessie/
@@ -39,7 +39,7 @@ Add line: deb http://apt.dev.grnet.gr jessie/
     apt-get install python-pip
     pip install kamaki==0.13.4
     
-### Installing Oracle Java
+### Install Oracle Java
     echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee /etc/apt/sources.list.d/webupd8team-java.list
     
     echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee -a /etc/apt/sources.list.d/webupd8team-java.list
@@ -57,32 +57,25 @@ nano /etc/sysctl.conf and add following lines:
     net.ipv6.conf.default.disable_ipv6 = 1
     net.ipv6.conf.lo.disable_ipv6 = 1
 
-### Configuring ssh parameters
+### Configure ssh parameters
 nano /etc/ssh/ssh_config and uncomment/add the following lines:
 
     StrictHostKeyChecking no
     UserKnownHostsFile=/dev/null
 
-### Removing potentially problematic line from /etc/hosts
-nano /etc/hosts file and remove second line (e.g 127.0.1.1  snf-675614). We do this because VM's hostname will be used with the private ip assigned to it by ~okeanos for the Hadoop cluster.
+### Remove potentially problematic line from /etc/hosts
+nano /etc/hosts file and remove second line (e.g. 127.0.1.1  snf-675614). We need this because VM's hostname will be used with the private IP assigned to it by ~okeanos for the Hadoop cluster.
     
 
-### Download Hadoop installation files
+### Download and unzip Hadoop installation files
     cd /usr/local
     wget http://apache.forthnet.gr/hadoop/common/stable/hadoop-2.7.1.tar.gz
-
-
-### Unzip Hadoop files to /usr/local directory
-
     tar xvzf /usr/local/hadoop-2.7.1.tar.gz
 
 
-### Installing Flume
+### Install Flume
 
     wget https://www.apache.org/dist/flume/stable/apache-flume-1.6.0-bin.tar.gz
-
-### Unpack to installation directory
-
     tar xvzf apache-flume-1.6.0-bin.tar.gz
     mv apache-flume-1.6.0-bin /usr/local/flume
 
@@ -94,7 +87,7 @@ nano /etc/hosts file and remove second line (e.g 127.0.1.1  snf-675614). We do t
     echo export JAVA_OPTS=\"-Xms500m -Xmx2000m\" >> $FLUME_CONF_DIR/flume-env.sh
     mkdir -p $FLUME_HOME/plugins.d
 
-### Daemonize flume-agent
+### Prepare flume-agent daemon
 
     mkdir -p /var/log/flume
     mkdir -p /var/run/flume
@@ -102,12 +95,12 @@ nano /etc/hosts file and remove second line (e.g 127.0.1.1  snf-675614). We do t
 
 
 ## Image creation
-For image creation, following command must be executed:
+For ~okeanos image creation, the following command must be executed:
 
     snf-mkimage --public --print-syspreps -f -u image_name -t {{token}} -a {{authentication url}} -r image_name /
 
 
-### Getting the pithos uuid of a newly created image
+### Get the pithos uuid of a newly created image
 
     kamaki image list | grep <new image name>
 
@@ -123,7 +116,7 @@ will return
 ## Additions in code and database (Production VM/Staging VM/Database VM)
 After the image is created, uploaded on pithos and registered in kamaki, two additional actions are needed for the image to be  usable. 
 
-### Insert into orka_images in database (Staging VM or Database VM for Production)
+### Update database (Staging VM or Database VM for Production)
 
 Insert the newly created image in the database. File <project_root>/deploy/roles/webserver/files/backend_insert_tables.sql can be checked for examples of how a new image (Orka or VRE) is added.
 
@@ -134,7 +127,7 @@ For the Hadoop-2.7.1 image we did the following:
     INSERT INTO backend_orkaimage VALUES (6, 'Hadoop-2.7.1','<hadoop271_pithos_uuid>', '{"Debian":{"version":"8.0","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"}}');
     \q
 
-### Implementation in backend code (Staging or Production VM)
+### Update backend code (Staging or Production VM)
 In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
 
     "<hadoop271_pithos_uuid>": {"role":"yarn", "tags":"-t postconfig", "image":"hadoopbase"}
@@ -151,7 +144,7 @@ Rebuild project
 
 Create ~okeanos VM with Hadoop-2.7.1 image.
 
-### Installing Hue Dependencies
+### Install Hue Dependencies
 
     apt-get update
     apt-get install -y ant
@@ -165,12 +158,9 @@ Create ~okeanos VM with Hadoop-2.7.1 image.
     apt-get install -y python-dev python-simplejson python-setuptools
     apt-get install postgresql-9.4 postgresql-client-9.4
 
-### Download Hue tar
+### Download and install Hue
 
     wget https://dl.dropboxusercontent.com/u/730827/hue/releases/3.9.0/hue-3.9.0.tgz
-
-### Installing Hue
-
     tar -xvzf hue-3.9.0.tgz
     cd hue-3.9.0
     make install
@@ -180,7 +170,7 @@ Hue-3.9.0 is now installed on /usr/local/hue. Image now can be created in the sa
     snf-mkimage --public --print-syspreps -f -u Hue-3.9.0 -t {{token}} -a {{authentication url}} -r Hue-3.9.0 /
 
 
-### Insert Hue into orka_images in database (Staging VM or Database VM for Production)
+### Update database (Staging VM or Database VM for Production)
 
 For the Hue-3.9.0 image:
 
@@ -189,7 +179,7 @@ For the Hue-3.9.0 image:
     INSERT INTO backend_orkaimage VALUES (7, 'Hue-3.9.0', '<hue390_pithos_uuid>', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"}}');
     \q
 
-### Implementation of Hue in backend code (Staging or Production VM)
+### Update backend code (Staging or Production VM)
 In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
 
     "<hue390_pithos_uuid>": {"role":"yarn", "tags":"-t postconfig,hueconfig", "image":"hue"},
@@ -233,7 +223,7 @@ Create ~okeanos VM with Hue-3.9.0 image.
     ./oozie-setup.sh prepare-war
 
 
-### Install Hbase
+### Install HBase
 
     wget http://apache.tsl.gr/hbase/stable/hbase-1.1.2-bin.tar.gz
     tar -xvzf hbase-1.1.2-bin.tar.gz
@@ -283,14 +273,14 @@ nano hive-env.sh and add following lines:
     snf-mkimage --public --print-syspreps -f -u Ecosystem-on-Hue-3.9.0 -t {{token}} -a {{authentication url}} -r Ecosystem-on-Hue-3.9.0 /
 
 
-### Insert Hadoop Ecosystem image into orka_images in database (Staging VM or Database VM for Production)
+### Update database (Staging VM or Database VM for Production)
 
     sudo -u postgres psql
     \c escience;
     INSERT INTO backend_orkaimage VALUES (8, 'Ecosystem-on-Hue-3.9.0', '<ecosystem390_pithos_uuid>', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"},"Pig":{"version":"0.15.0","help":"http://pig.apache.org/"},"Hive":{"version":"1.2.0","help":"http://hive.apache.org/"},"Hbase":{"version":"1.1.2","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0","help":"http://oozie.apache.org/"},"Spark":{"version":"1.5.0","help":"http://spark.apache.org/"}}');
     \q
 
-### Implementation of Ecosystem in backend code (Staging or Production VM)
+### Update backend code (Staging or Production VM)
 In webapp/backend/cluster_errors_constants.py file add the following line inside pithos_images_uuids_properties dictionary
 
     "<ecosystem390_pithos_uuid>": {"role":"yarn", "tags":"-t postconfig,hueconfig,ecoconfig", "image":"ecosystem"},
@@ -306,7 +296,7 @@ Every instruction regarding image creation is executed as root.
 
 ### Set up Debian 7.8 repositories and update/upgrade
 Create VM in ~okeanos with Debian 7.8 image.
-If needed change mirrors in /etc/apt/sources.list, I changed it to:
+If needed change mirrors in /etc/apt/sources.list, for example:
 
     deb http://ftp.gr.debian.org/debian wheezy main
     deb-src http://ftp.gr.debian.org/debian wheezy main
@@ -324,7 +314,7 @@ and then
     apt-get upgrade
     apt-get install sudo
 
-### Installing the snf-image creator.
+### Install snf-image creator
 
     apt-get install curl
     curl https://dev.grnet.gr/files/apt-grnetdev.pub | apt-key add -
@@ -341,7 +331,7 @@ if asked for “supermin appliance”, choose “Yes”
     apt-get install python-pip
     pip install kamaki==0.13.4
 
-### Installing Oracle Java and set JAVA environment parameters
+### Install Oracle Java and set JAVA environment parameters
     echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee /etc/apt/sources.list.d/webupd8team-java.list
     echo "deb-src http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee -a /etc/apt/sources.list.d/webupd8team-java.list
     apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys EEA14886
@@ -351,21 +341,21 @@ if asked for “supermin appliance”, choose “Yes”
     update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/java-8-oracle/bin/java" 1
     update-alternatives --config java
     
-### Installing Postgres:
+### Install Postgres
     apt-get install postgresql postgresql-client
     
 ### Download CDH 5 "1-click Install" package    
     cd ~
     wget http://archive.cloudera.com/cdh5/one-click-install/wheezy/amd64/cdh5-repository_1.0_all.deb
     
-### Install the package
+### Install package
     dpkg -i cdh5-repository_1.0_all.deb
 
 ### Optionally Add a Repository Key
     wget http://archive.cloudera.com/cdh5/debian/wheezy/amd64/cdh/archive.key -O archive.key
     apt-key add archive.key
 
-### Install Cloudera latest distribution with YARN:
+### Install Cloudera latest distribution with YARN
 
     apt-get update; apt-get install hadoop-yarn-resourcemanager
     apt-get install hadoop-hdfs-namenode
@@ -374,7 +364,7 @@ if asked for “supermin appliance”, choose “Yes”
     apt-get install hadoop-mapreduce-historyserver hadoop-yarn-proxyserver
     apt-get install hadoop-client
 
-### Install other components:
+### Install other components
 
 #### Pig installation
     apt-get install pig
@@ -407,22 +397,22 @@ if asked for “supermin appliance”, choose “Yes”
 #### Restart to reload the PostgreSQL configuration 
     /etc/init.d/postgresql restart
     
-#### Enabling the Oozie Web Console
+#### Enable the Oozie Web Console
     wget http://archive.cloudera.com/gplextras/misc/ext-2.2.zip 
     apt-get install unzip
     unzip ext-2.2.zip -d /var/lib/oozie
 
-#### Spark installation
+#### Install Spark
     apt-get install spark-core spark-master spark-worker spark-history-server spark-python
 
-#### Hive installation
+#### Install Hive
     apt-get install hive hive-metastore hive-server2 hive-hbase
 
-#### To install the PostgreSQL JDBC Driver on a Debian/Ubuntu system:
+#### To install the PostgreSQL JDBC Driver on a Debian/Ubuntu system
     apt-get install libpostgresql-jdbc-java
     ln -s /usr/share/java/postgresql-jdbc4.jar /usr/lib/hive/lib/postgresql-jdbc4.jar 
 
-#### Create the metastore database and user account:
+#### Create the metastore database and user account
     sudo -u postgres psql
     postgres=# CREATE USER hiveuser WITH PASSWORD 'some_password';
     postgres=# CREATE DATABASE metastore;
@@ -433,7 +423,7 @@ if asked for “supermin appliance”, choose “Yes”
     SET
     ...
     
-#### Grant permission for all metastore tables to user hiveuser:
+#### Grant permission for all metastore tables to user hiveuser
     sudo -u postgres psql
     \c metastore
     metastore=# \pset tuples_only on
@@ -445,42 +435,42 @@ if asked for “supermin appliance”, choose “Yes”
     metastore=# \pset tuples_only off
     metastore=# \i /tmp/grant-privs
 
-#### Installation for HBase, HBase Master, HBase Thrift Server, HBase REST 
+#### Install HBase, HBase Master, HBase Thrift Server, HBase REST 
     apt-get install hbase
     apt-get install hbase-master
     apt-get install hbase-thrift
     apt-get install hbase-rest
     apt-get install hbase-regionserver
     
-#### Flume installation
+#### Install Flume
     apt-get install flume-ng flume-ng-agent flume-ng-doc
     
 Crete a temp directory to host data that will be streamed to hdfs
 
     mkdir /usr/lib/flume-ng/tmp
 
-### Removing services from start-up
+### Remove services from start-up
     update-rc.d -f <service> remove
 
 where service:
 
     flume-ng-agent, hive-metastore, hadoop-hdfs-datanode, hive-server2, hadoop-hdfs-namenode, hue, hadoop-hdfs-secondarynamenode, hadoop-mapreduce-historyserver, oozie, hadoop-yarn-nodemanager, hadoop-yarn-proxyserver, spark-history-server, hadoop-yarn-resourcemanager, spark-master, hbase-master, spark-worker, hbase-regionserver, hbase-rest, hbase-thrift
 
-This is required because if Cloudera services are left to boot during cluster creation, the ssh connection from staging/production server to the master VM of the cluster will fail and the cluster will be destroyed.
+This is required because if Cloudera services are left to boot during cluster creation, ssh connection from staging/production server to the master VM of the cluster will fail and the cluster will be destroyed.
 
 ## Image creation
 For image creation (Cloudera-CDH-5.4.7), following command must be executed:
 
     snf-mkimage --public --print-syspreps -f -u image_name -t {{token}} -a {{authentication url}} -r image_name /
 
-### Insert into orka_images in database
+### Update database
 
     sudo -u postgres psql
     \c escience;
     INSERT INTO backend_orkaimage VALUES (9, 'Cloudera-CDH-5.4.7', '<cloudera547_pithos_uuid>','{"Debian":{"version":"7.8","help":"https://www.debian.org/"},"Hadoop":{"version":"2.6.0-cdh5.4.7","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.5.0-cdh5.4.7","help":"https://flume.apache.org/"},"Hue":{"version":"3.7.0","help":"http://gethue.com/"},"Pig":{"version":"0.12.0-cdh5.4.7","help":"http://pig.apache.org/"},"Hive":{"version":"1.1.0+cdh5.4.7","help":"http://hive.apache.org/"},"Hbase":{"version":"1.0.0-cdh5.4.7","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0-cdh5.4.7","help":"http://oozie.apache.org/"},"Spark":{"version":"1.3.0","help":"http://spark.apache.org/"},"Cloudera":{"version":"5.4.7","help":"http://www.cloudera.com/content/cloudera/en/home.html"}}');
     \q
 
-### Implementation in backend code
+### Update backend code
 cluster_errors_constants.py add the following line inside pithos_images_uuids_properties dictionary
 
     "<cloudera547_pithos_uuid>": {"role":"cloudera", "tags":"-t preconfig,postconfig", "image":"cloudera"}
