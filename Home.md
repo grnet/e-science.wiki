@@ -50,3 +50,6 @@ Warning: Celery requires at least 1GB free of hard disk for its workers to funct
 ### Testing
 1. [Test staging VM from backend] (https://github.com/grnet/e-science/wiki/Test-staging-VM-from-backend)
 1. [Create local orka (using some commit)] (https://github.com/grnet/e-science/wiki/Create-local-orka-using-some-commit)
+
+### VREs
+1. [Integrate a new VRE into orka (using docker)](https://github.com/grnet/e-science/wiki/Integrate-a-new-VRE-into-orka-using-docker)
