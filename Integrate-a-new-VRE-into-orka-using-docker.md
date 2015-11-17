@@ -58,7 +58,7 @@
     ```
     snf-mkimage --public --print-syspreps -f -u image_name -t e-science_token -a e-science_authentication_url -r image_name /
     ```
-1. Backend changes [need to be updated after administrative refactoring task]
+1. Backend changes
   * Change (update) default db password and default admin gui account (if needed)
     * Edit webapp/backend/cluster_errors_constants.py [regarding db password]
       * e.g., in dspace case we added:
