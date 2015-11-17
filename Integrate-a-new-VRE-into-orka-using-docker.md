@@ -1,12 +1,6 @@
 1. Create public ~okeanos image
-  * related e-science jira tasks:
-    * ES-227 (drupal)
-    * ES-427 (mediawiki)
-    * ES-430 (redmine)
-    * ES-449 (dspace)
-    * ES-459 (bigbluebutton)
   * create VM with Deb8-Docker image & ssh as root
-  * search for functional docker containers on the net, test and choose one
+  * search for functional docker containers on the net, test and choose one (preferably from https://hub.docker.com/)
   * build and launch the VRE docker container
     * `docker run -d --name {{local_container_name}} {{other_options}} {{remote_docker_repo}}`
     * e.g., in dspace case:
