@@ -113,10 +113,10 @@ will return
     <some_pithos_uuid> Hadoop-2.7.1
 
 
-## Additions in code and database (Production VM/Staging VM/Database VM)
-After the image is created, uploaded on pithos and registered in kamaki, two additional actions are needed for the image to be  usable. 
+## Additions in database (Personal Orka server)
+After the image is created, uploaded on pithos and registered in kamaki, one additional action is required for the image to be  usable. 
 
-### Update database (Staging VM or Database VM for Production)
+### Update database (Personal Orka server)
 
 Insert the newly created image in the database. File <project_root>/deploy/roles/webserver/files/backend_insert_tables.sql can be checked for examples of how a new image (Orka or VRE) is added.
 
@@ -159,7 +159,7 @@ Hue-3.9.0 is now installed on /usr/local/hue. Image now can be created in the sa
     snf-mkimage --public --print-syspreps -f -u Hue-3.9.0 -t {{token}} -a {{authentication url}} -r Hue-3.9.0 /
 
 
-### Update database (Staging VM or Database VM for Production)
+### Update database (Personal Orka server)
 
 For the Hue-3.9.0 image:
 
@@ -252,7 +252,7 @@ nano hive-env.sh and add following lines:
     snf-mkimage --public --print-syspreps -f -u Ecosystem-on-Hue-3.9.0 -t {{token}} -a {{authentication url}} -r Ecosystem-on-Hue-3.9.0 /
 
 
-### Update database (Staging VM or Database VM for Production)
+### Update database (Personal Orka server)
 
     sudo -u postgres psql
     \c escience;
@@ -433,7 +433,7 @@ For image creation (Cloudera-CDH-5.4.7), following command must be executed:
 
     snf-mkimage --public --print-syspreps -f -u image_name -t {{token}} -a {{authentication url}} -r image_name /
 
-### Update database
+### Update database (Personal Orka server)
 
     sudo -u postgres psql
     \c escience;
