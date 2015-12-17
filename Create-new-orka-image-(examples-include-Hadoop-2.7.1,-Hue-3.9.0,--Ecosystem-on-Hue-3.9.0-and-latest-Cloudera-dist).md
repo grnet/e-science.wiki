@@ -127,7 +127,7 @@ For the Hadoop-2.7.1 image we did the following:
     INSERT INTO backend_orkaimage VALUES (6, 'Hadoop-2.7.1','<hadoop271_pithos_uuid>', '{"Debian":{"version":"8.0","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"}}');
     \q
 
-
+Alternatively, from <personal_orka_server_IP>/admin, an administrator can login and add the Hadoop image in Orka Images table.
 
 ## Hue 3.9.0 image creation on top of Hadoop-2.7.1
 
@@ -168,7 +168,7 @@ For the Hue-3.9.0 image:
     INSERT INTO backend_orkaimage VALUES (7, 'Hue-3.9.0', '<hue390_pithos_uuid>', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"}}');
     \q
 
-
+Alternatively, from <personal_orka_server_IP>/admin, an administrator can login and add the Hue image in Orka Images table.
 
 
 ## Ecosystem image creation on top of Hue-3.9.0
@@ -258,6 +258,8 @@ nano hive-env.sh and add following lines:
     \c escience;
     INSERT INTO backend_orkaimage VALUES (8, 'Ecosystem-on-Hue-3.9.0', '<ecosystem390_pithos_uuid>', '{"Debian":{"version":"8.2","help":"https://www.debian.org/"},"Hadoop":{"version":"2.7.1","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.6","help":"https://flume.apache.org/"},"Hue":{"version":"3.9.0","help":"http://gethue.com/"},"Pig":{"version":"0.15.0","help":"http://pig.apache.org/"},"Hive":{"version":"1.2.0","help":"http://hive.apache.org/"},"Hbase":{"version":"1.1.2","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0","help":"http://oozie.apache.org/"},"Spark":{"version":"1.5.0","help":"http://spark.apache.org/"}}');
     \q
+
+Alternatively, from <personal_orka_server_IP>/admin, an administrator can login and add the Ecosystem image in Orka Images table.
 
 
 ## Cloudera image (General instructions and example for Cloudera-CDH-5.4.7)
@@ -439,3 +441,6 @@ For image creation (Cloudera-CDH-5.4.7), following command must be executed:
     \c escience;
     INSERT INTO backend_orkaimage VALUES (9, 'Cloudera-CDH-5.4.7', '<cloudera547_pithos_uuid>','{"Debian":{"version":"7.8","help":"https://www.debian.org/"},"Hadoop":{"version":"2.6.0-cdh5.4.7","help":"https://hadoop.apache.org/"},"Flume":{"version":"1.5.0-cdh5.4.7","help":"https://flume.apache.org/"},"Hue":{"version":"3.7.0","help":"http://gethue.com/"},"Pig":{"version":"0.12.0-cdh5.4.7","help":"http://pig.apache.org/"},"Hive":{"version":"1.1.0+cdh5.4.7","help":"http://hive.apache.org/"},"Hbase":{"version":"1.0.0-cdh5.4.7","help":"http://hbase.apache.org/"},"Oozie":{"version":"4.1.0-cdh5.4.7","help":"http://oozie.apache.org/"},"Spark":{"version":"1.3.0","help":"http://spark.apache.org/"},"Cloudera":{"version":"5.4.7","help":"http://www.cloudera.com/content/cloudera/en/home.html"}}');
     \q
+
+
+Alternatively, from <personal_orka_server_IP>/admin, an administrator can login and add the Cloudera image in Orka Images table.
