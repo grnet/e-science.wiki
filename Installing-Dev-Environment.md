@@ -1,4 +1,4 @@
-#Create developer's environment
+#Create developer's environment on VirtualBox
 
 ##Table of Contents
 1. General Information
@@ -30,10 +30,6 @@
 * Start the Virtual Machine
 
 > > NOTE: If the Debian (64 bit) choice is not available in Version setting of Name and operating system Tab, make sure that Intel Virtualization Technology (IVT) is enabled in the host UEFI / BIOS.
-
-##Credentials
-* User: developer
-* Password: escience
 
 ##Git Configuration
 Each user should define his own personal info for git
