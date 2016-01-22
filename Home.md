@@ -52,3 +52,6 @@ Warning: Celery requires at least 1GB free of hard disk for its workers to funct
 
 ### VREs
 1. [Integrate a new VRE into orka (using docker)](https://github.com/grnet/e-science/wiki/Integrate-a-new-VRE-into-orka-using-docker)
+
+### Create JAR file
+1. [Create orka-pithos.jar file](https://github.com/grnet/e-science/wiki/create-orka-pithos.jar)
