@@ -82,6 +82,7 @@ nano /etc/hosts file and remove second line (e.g. 127.0.1.1  snf-675614). We nee
 
 ### Setup Flume environment
 
+    export FLUME_CONF_DIR=/usr/local/flume/conf
     cp $FLUME_CONF_DIR/flume-env.sh.template $FLUME_CONF_DIR/flume-env.sh
     echo export JAVA_HOME=$JAVA_HOME >> $FLUME_CONF_DIR/flume-env.sh
     echo export JAVA_OPTS=\"-Xms500m -Xmx2000m\" >> $FLUME_CONF_DIR/flume-env.sh
