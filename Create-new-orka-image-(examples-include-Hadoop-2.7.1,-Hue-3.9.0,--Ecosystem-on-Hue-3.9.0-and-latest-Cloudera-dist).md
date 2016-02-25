@@ -233,6 +233,7 @@ Create ~okeanos VM with Hue-3.9.0 image.
     apt-get install subversion
     cd  /usr/local/
     svn co http://svn.apache.org/repos/asf/hive/trunk hive
+    cd hive
     mvn clean package install -DskipTests -Phadoop-2,dist
     cd conf/
     cp hive-env.sh.template hive-env.sh
