@@ -6,8 +6,8 @@ The following instructions cover the creation of ~okeanos images from Apache dis
 
 Every instruction regarding image creation is executed as root.
 
-### Set up Debian 8.0 repositories and update/upgrade
-Create VM in ~okeanos with Debian 8.0 image.
+### Set up Debian 8.x repositories and update/upgrade
+Create VM in ~okeanos with Debian 8.x (currently 8.3) image.
 If needed change mirrors in /etc/apt/sources.list, for example:
 
     deb http://ftp.gr.debian.org/debian/ jessie main
@@ -64,7 +64,7 @@ nano /etc/ssh/ssh_config and uncomment/add the following lines:
     UserKnownHostsFile=/dev/null
 
 ### Remove potentially problematic line from /etc/hosts
-nano /etc/hosts file and remove second line (e.g. 127.0.1.1  snf-675614). We need this because VM's hostname will be used with the private IP assigned to it by ~okeanos for the Hadoop cluster.
+nano /etc/hosts file and remove second line (e.g. 127.0.1.1  snf-123456). We need this because VM's hostname will be used with the private IP assigned to it by ~okeanos for the Hadoop cluster.
     
 
 ### Download and unzip Hadoop installation files
