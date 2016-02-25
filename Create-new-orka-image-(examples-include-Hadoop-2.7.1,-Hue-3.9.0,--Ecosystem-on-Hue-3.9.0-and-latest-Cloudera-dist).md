@@ -243,7 +243,8 @@ nano hive-env.sh and add following lines:
     export HIVE_AUX_JARS_PATH=$HIVE_HOME/lib
     export HADOOP_HOME=/usr/local/hadoop
 
-and then continue from /usr/local/hive
+and then continue from /usr/local/hive:
+
     cd packaging/target/apache-hive-1.2.0-SNAPSHOT-bin/apache-hive-1.2.0-SNAPSHOT-bin/lib
     cp -r * /usr/local/hive/lib/
     apt-get install libpostgresql-jdbc-java
