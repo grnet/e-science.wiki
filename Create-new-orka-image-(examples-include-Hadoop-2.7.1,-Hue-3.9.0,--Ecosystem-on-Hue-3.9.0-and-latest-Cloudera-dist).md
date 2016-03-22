@@ -37,7 +37,7 @@ Add line: deb http://apt.dev.grnet.gr jessie/
     apt-get install snf-image-creator
     if asked for “supermin appliance”, choose “Yes”
     apt-get install python-pip
-    pip install kamaki==0.13.4
+    pip install kamaki==0.13.5
     
 ### Install Oracle Java
     echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee /etc/apt/sources.list.d/webupd8team-java.list
@@ -71,6 +71,7 @@ nano /etc/hosts file and remove second line (e.g. 127.0.1.1  snf-123456). We nee
     cd /usr/local
     wget http://apache.forthnet.gr/hadoop/common/stable/hadoop-2.7.1.tar.gz
     tar xvzf /usr/local/hadoop-2.7.1.tar.gz
+    rm /usr/local/hadoop-2.7.1.tar.gz
 
 
 ### Install Flume
@@ -78,6 +79,7 @@ nano /etc/hosts file and remove second line (e.g. 127.0.1.1  snf-123456). We nee
     wget https://www.apache.org/dist/flume/stable/apache-flume-1.6.0-bin.tar.gz
     tar xvzf apache-flume-1.6.0-bin.tar.gz
     mv apache-flume-1.6.0-bin /usr/local/flume
+    rm apache-flume-1.6.0-bin.tar.gz
 
 
 ### Setup Flume environment
@@ -98,7 +100,7 @@ nano /etc/hosts file and remove second line (e.g. 127.0.1.1  snf-123456). We nee
 ## Image creation
 For ~okeanos image creation, the following command must be executed:
 
-    snf-mkimage --public --print-syspreps -f -u image_name -t {{token}} -a {{authentication url}} -r image_name /
+    snf-mkimage --public --print-syspreps -f -u {{image_name}} -t {{token}} -a {{authentication url}} -r {{image_name}} /
 
 
 ### Get the pithos uuid of a newly created image
@@ -146,12 +148,13 @@ Create ~okeanos VM with Hadoop-2.7.1 image.
     apt-get install -y maven
     apt-get install -y libldap2-dev libgmp3-dev
     apt-get install -y python-dev python-simplejson python-setuptools
-    apt-get install postgresql-9.4 postgresql-client-9.4
+    apt-get install -y postgresql-9.4 postgresql-client-9.4
 
 ### Download and install Hue
 
     wget https://dl.dropboxusercontent.com/u/730827/hue/releases/3.9.0/hue-3.9.0.tgz
     tar -xvzf hue-3.9.0.tgz
+    rm hue-3.9.0.tgz
     cd hue-3.9.0
     make install
 
@@ -181,6 +184,7 @@ Create ~okeanos VM with Hue-3.9.0 image.
     wget http://mirrors.myaegean.gr/apache/pig/latest/pig-0.15.0.tar.gz
     tar -zxvf pig-0.15.0.tar.gz
     mv pig-0.15.0/ /usr/local/pig
+    rm pig-0.15.0.tar.gz
 
 ### Install Oozie
     
@@ -208,6 +212,7 @@ Create ~okeanos VM with Hue-3.9.0 image.
     wget http://apache.tsl.gr/hbase/stable/hbase-1.1.2-bin.tar.gz
     tar -xvzf hbase-1.1.2-bin.tar.gz
     mv hbase-1.1.2/ /usr/local/hbase
+    rm hbase-1.1.2-bin.tar.gz
 
 ### Install Spark
 
@@ -305,7 +310,7 @@ then:
 if asked for “supermin appliance”, choose “Yes”
 
     apt-get install python-pip
-    pip install kamaki==0.13.4
+    pip install kamaki==0.13.5
 
 ### Install Oracle Java and set JAVA environment parameters
     echo "deb http://ppa.launchpad.net/webupd8team/java/ubuntu precise main" | tee /etc/apt/sources.list.d/webupd8team-java.list
