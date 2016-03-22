@@ -354,9 +354,11 @@ if asked for “supermin appliance”, choose “Yes”
     apt-get install hue
     
 ##### Configuring the Hue Server to Store Data in PostgreSQL
-[Configuring and using PostgreSQL for Hue Server](http://www.cloudera.com/content/cloudera/en/documentation/core/latest/topics/cm_mc_hue_service.html#cmig_topic_15_2_unique_1)
+[Configuring and using PostgreSQL for Hue Server](http://www.cloudera.com/content/cloudera/en/documentation/core/latest/topics/cm_mc_hue_service.html#cmig_topic_15_2_unique_1) steps 4-17.
 
 #### Oozie installation
+(according to http://www.cloudera.com/documentation/enterprise/latest/topics/cdh_ig_hue_database1.html#concept_id1_wkj_zj_unique_4__section_o5w_qlj_zj_unique_3)
+
     apt-get install oozie
     apt-get install oozie-client
 
@@ -389,7 +391,9 @@ if asked for “supermin appliance”, choose “Yes”
 #### Install Hive
     apt-get install hive hive-metastore hive-server2 hive-hbase
 
-#### To install the PostgreSQL JDBC Driver on a Debian/Ubuntu system
+#### Install the PostgreSQL JDBC Driver on a Debian/Ubuntu system
+(according to http://www.cloudera.com/documentation/enterprise/5-2-x/topics/cdh_ig_hive_metastore_configure.html)
+
     apt-get install libpostgresql-jdbc-java
     ln -s /usr/share/java/postgresql-jdbc4.jar /usr/lib/hive/lib/postgresql-jdbc4.jar 
 
@@ -442,7 +446,7 @@ This is required because if Cloudera services are left to boot during cluster cr
 ## Image creation
 For image creation (Cloudera-CDH-5.4.7), following command must be executed:
 
-    snf-mkimage --public --print-syspreps -f -u image_name -t {{token}} -a {{authentication url}} -r image_name /
+    snf-mkimage --public --print-syspreps -f -u {{image_name}} -t {{token}} -a {{authentication url}} -r {{image_name}} /
 
 ### Update database (Personal Orka server)
 
