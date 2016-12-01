@@ -59,58 +59,25 @@
     snf-mkimage --public --print-syspreps -f -u image_name -t e-science_token -a e-science_authentication_url -r image_name /
     ```
 1. Backend changes
-  * Change (update) default db password and default admin gui account (if needed)
-    * Edit webapp/backend/cluster_errors_constants.py [regarding db password]
-      * e.g., in dspace case we added:
+    * In the event that the newly created VRE image requires a shell script for process initialization and credentials setup, then e-science [scripts](https://github.com/grnet/e-science/tree/master/webapp/scripts) directory must be checked. If the new VRE image is not a later version of an existing image, then a new shell script must be created. If the new image is a later version of an existing image, then a new shell script could be created or an old one modified, depending on the image and its backward compatibility.
 
-        ```
-        "{{vre_uuid}}": {"image":"dspace","update_password":"/usr/bin/docker exec -d dspace sudo -u postgres psql -U postgres -d dspace -c \"alter user dspace password '{0}';\"",
-        "change_db_pass":"docker exec -d dspace sed -i 's/db.password *= * *dspace/db.password={0}/g' /dspace/config/dspace.cfg"}}
-        ```
-
-      * This can be different in each container case. It depends on the db used (mysql, postgresql, etc.). The commands needed here can be found by testing inside the container linked to the db container (or the one containing the db).
-    * Sometimes editing webapp/backend/reroute_ssh.py is needed [regarding admin gui account and db password]
-      * In dspace case we have updated this function:
-
-        ```
-        def start_vre(server_ip, password, admin_password, vre_image, admin_email):
-          if vre_image['image'] == 'dspace':
-            vre_commands = ["cd;systemctl stop docker-*.scope;","/usr/bin/docker exec -d dspace sv stop tomcat8",
-              "/usr/bin/docker exec -d dspace /dspace/bin/dspace create-administrator -e {0} -f changeme -l changeme -c en -p {1}".format(admin_email,admin_password),
-              "/usr/bin/docker exec -d dspace /dspace/bin/dspace user -d -m a@b.gr",
-              "/usr/bin/docker exec -d dspace sv start tomcat8",vre_image['update_password'].format(admin_password),
-              vre_image['change_db_pass'].format(admin_password),
-              " /usr/bin/docker start {0}".format(vre_image['image'])]
-          else:    
-            vre_commands = [ "cd;systemctl stop docker-*.scope;myvar=$(docker inspect {0} | grep \"Id\" | sed 's/[\" ,:]//g' | sed 's/Id//g'); cd /var/lib/docker/containers/$myvar;/etc/init.d/docker stop;find . -name config.json -exec sed -i 's/{1}/{2}/g' {{}} +;"\
-              "/etc/init.d/docker start;/usr/bin/docker start {0}".format(vre_image['db_name'], vre_image['default_password'], admin_password),
-              "/usr/bin/docker exec -d {0} {1}".format(vre_image['db_name'], vre_image['update_password'].format(admin_password)),
-              " /usr/bin/docker start {0}".format(vre_image['image']),vre_image['change_db_pass'].format(admin_password)]
-        [...]
-        ```
-
-      * Again testing is needed inside the respective container to determine the proper commands.
-1. Frontend changes [need to be updated after administrative refactoring task]
-  * Add new category and VRE option by editing webapp/frontend/app/controllers/vreserver_create.js
-    * Update vreCategoryLabels, vreCategoryData, vreResourceMin, vreImageExtraProperties, vreImageExtraFields static data accordingly
-  * Add special container port on frontend by editing webapp/frontend/app/models/user.js
-    * Update vre_access_url
-    * e.g., in redmine case:
-    ```
-    case 'Redmine-3.0.4':
-      return ['http://%@:%@'.fmt(this.get('server_IP'),'10083')];
-    ```
-  * Also update deploy/roles/webserver/files/backend_insert_tables.sql with a new row for the components of the new VRE (appearing on gui)
+    * Update deploy/roles/webserver/files/backend_insert_tables.sql with a new row for the components of the new VRE (appearing on gui)
     * e.g., in dspace case:
     ```
-    INSERT INTO backend_vreimage VALUES (4, 'DSpace-5.3', '{{vre_uuid}}',
-      '{"Debian":{"version":"8.0","help":"https://www.debian.org/"},
-      "DSpace":{"version":"5.3","help":"http://www.dspace.org/introducing"},
-      "Docker":{"version":"1.6.2","help":"https://docs.docker.com/"},
-      "PostgreSQL":{"version":"9.4","help":"http://www.postgresql.org/"},
-      "Maven":{"version":"3.2.1","help":"https://maven.apache.org/"},
-      "Ant":{"version":"1.9.4","help":"http://ant.apache.org/"},
-      "Tomcat":{"version":"8.0.9","help":"http://tomcat.apache.org/"}}');
+INSERT INTO backend_vreimage (id, image_name, image_pithos_uuid,
+image_components, image_min_reqs, image_init_extra, image_category_id,
+image_access_url, image_faq_links, requires_script) 
+VALUES (4, 'DSpace-5.3', 'c5850bc1-255d-4847-9b89-ce8e86667250', 
+'{"Debian":{"version":"8.0","help":"https://www.debian.org/"},
+"DSpace":{"version":"5.3","help":"http://www.dspace.org/introducing"},
+"Docker":{"version":"1.6.2","help":"https://docs.docker.com/"},
+"PostgreSQL":{"version":"9.4","help":"http://www.postgresql.org/"},
+"Maven":{"version":"3.2.1","help":"https://maven.apache.org/"},
+"Ant":{"version":"1.9.4","help":"http://ant.apache.org/"},
+"Tomcat":{"version":"8.0.9","help":"http://tomcat.apache.org/"}}',
+'{"ram":2048}', '{admin_password,admin_email}', 4, '{8080/xmlui,8080/jspui}', 
+'{"~Okeanos info for email port setup":"https://okeanos.grnet.gr/support/faq/cyclades-why-is-port-x-closed-is-it-blocked-by-design/","Info for docker operations":"https://github.com/grnet/e-science/blob/master/orka/VRE_README.md#general-docker-info"}',
+True);
     ```
-1. Update orka/VRE_README.md with important information regarding the new VRE image
+1. If required, update orka/VRE_README.md with important information regarding the new VRE image
 1. Run travis integration test, test VRE from cli and gui
