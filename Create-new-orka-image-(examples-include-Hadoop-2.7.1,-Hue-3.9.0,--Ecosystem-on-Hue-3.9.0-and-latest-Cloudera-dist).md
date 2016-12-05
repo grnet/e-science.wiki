@@ -134,6 +134,7 @@ Alternatively, from {{personal_orka_server_IP}}/admin, an administrator can logi
 
 ## Hue 3.9.0 image creation on top of Hadoop-2.7.1
 
+(from http://gethue.com/how-to-build-hue-on-ubuntu-14-04-trusty/)
 Create ~okeanos VM with Hadoop-2.7.1 image.
 
 ### Install Hue Dependencies
