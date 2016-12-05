@@ -140,7 +140,7 @@ Create ~okeanos VM with Hadoop-2.7.1 image.
 
     apt-get update
     apt-get install -y ant
-    apt-get install -y gcc g++
+    #apt-get install -y gcc g++
     apt-get install -y libkrb5-dev libmysqlclient-dev
     apt-get install -y libssl-dev libsasl2-dev libsasl2-modules-gssapi-mit
     apt-get install -y libsqlite3-dev
