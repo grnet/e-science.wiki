@@ -139,17 +139,10 @@ Create ~okeanos VM with Hadoop-2.7.1 image.
 
 ### Install Hue Dependencies
 
-    apt-get update
-    apt-get install -y ant
-    #apt-get install -y gcc g++
-    apt-get install -y libkrb5-dev libmysqlclient-dev
-    apt-get install -y libssl-dev libsasl2-dev libsasl2-modules-gssapi-mit
-    apt-get install -y libsqlite3-dev
-    apt-get install -y libtidy-0.99-0 libxml2-dev libxslt-dev
-    apt-get install -y maven
-    apt-get install -y libldap2-dev libgmp3-dev
-    apt-get install -y python-dev python-simplejson python-setuptools
-    apt-get install -y postgresql-9.4 postgresql-client-9.4
+    (sudo) apt-get update
+    (sudo) apt-get install ant gcc g++ libkrb5-dev libffi-dev libmysqlclient-dev libssl-dev libsasl2-dev libsasl2-modules-gssapi-mit libsqlite3-dev libtidy-0.99-0 libxml2-dev libxslt-dev make libldap2-dev maven python-dev python-setuptools libgmp3-dev
+    # pip install --upgrade cffi
+    # pip install cryptography
 
 ### Download and install Hue
 
