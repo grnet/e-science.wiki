@@ -2,7 +2,7 @@
 
 SSL (Secure Sockets Layer) configuration in personal Orka server is done during the server's initialization.
 
-First,the [nginx configuration template file](https://github.com/grnet/e-science/blob/master/deploy/roles/webserver/templates/nginx.j2), which is modified to handle HTTPS requests, is copied to nginx configuration directory:
+First, the [nginx configuration template file](https://github.com/grnet/e-science/blob/master/deploy/roles/webserver/templates/nginx.j2), which is modified to handle HTTPS requests, is copied to nginx configuration directory:
 
     - name: Copy nginx.conf file
       tags: postimage
@@ -47,6 +47,6 @@ For the Orka CLI communication with the personal Orka server, a property "verify
 
 If the property is set to no or false or even if the property is not set, keyword argument "verify" for [requests](http://docs.python-requests.org/en/master/) python library is set to False. This means the SSL certificate is ignored and communication is not secured for orka CLI.
 
-On the contrary, if verify_ssl is set to the path of the SSL certificate file in the local filesystem, then it will be used for secure Orka CLI requests.
+On the contrary, if verify_ssl is set to the path of the SSL certificate file in the local filesystem, then it will be used for secure Orka CLI requests. A user should download the SSL certificate file (/etc/nginx/ssl/nginx.crt) from the personal Orka server and add the certificate's local path to .kamakirc file.
 
 
