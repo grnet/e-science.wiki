@@ -157,7 +157,7 @@ Restart tomcat:
 
     sv restart tomcat8
 
-Enable http to https redirection (optional):
+#####Enable http to https redirection for DSpace (optional):
 
     docker exec -it dspace bash
 
