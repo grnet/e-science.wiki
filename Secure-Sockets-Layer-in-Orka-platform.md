@@ -94,7 +94,7 @@ Close file, exit and restart container:
     exit
     docker <container_name> restart
 
-####DSpace
+###DSpace
 
 The existing container must be deleted and a new one created with ports 443 and 80 binded:
 
