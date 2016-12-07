@@ -6,8 +6,8 @@ Welcome to the e-science wiki!
 2. [Travis for Python](http://docs.travis-ci.com/user/languages/python/)
 
 ### Kamaki
-1. [Kamaki](https://www.synnefo.org/docs/kamaki/latest/index.html), stick to 0.13.1
-   . If needed to update to 0.13.1, use this on python code: https://www.synnefo.org/docs/kamaki/latest/developers/ssl.html#ignore-ssl-errors to ignore warnings/errors for certificate 
+1. [Kamaki](https://www.synnefo.org/docs/kamaki/latest/index.html), stick to 0.13.5
+   . If needed to update to 0.13.5, use this on python code: https://www.synnefo.org/docs/kamaki/latest/developers/ssl.html#ignore-ssl-errors to ignore warnings/errors for certificate 
 2. Using kamaki to [update pithos image metadata](https://github.com/grnet/e-science/wiki/Image-Metadata)
 
 ### Hadoop
