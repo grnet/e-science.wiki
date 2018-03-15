@@ -20,9 +20,6 @@ Welcome to the e-science wiki!
 3. [Resolve conflicts](https://github.com/grnet/e-science/wiki/Resolve-Conflicts)
 4. [Branching](https://github.com/grnet/e-science/wiki/Branch)
 
-### "Golden" Image
-http://agile.escience.grnet.gr:8080/browse/ES-128?focusedCommentId=10590&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-10590
-
 ### Ansible
 [Ansible Docs](http://docs.ansible.com/), stick to 1.7.2
     If a playbook hungs during gathering data, do rm ~/.ansible
