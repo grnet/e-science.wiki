@@ -21,7 +21,6 @@ Welcome to the e-science wiki!
 4. [Branching](https://github.com/grnet/e-science/wiki/Branch)
 
 ### Ansible
-[Ansible Docs](http://docs.ansible.com/), stick to 1.7.2
     If a playbook hungs during gathering data, do rm ~/.ansible
 
 ### Django
